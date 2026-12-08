@@ -1,0 +1,26 @@
+NSP 7.6 — Resultados de pruebas automatizadas
+
+17 comprobaciones satisfactorias. Sin excepciones JavaScript observadas durante estas pruebas. Sintaxis comprobada en motor, tres módulos, epílogo y servidor. Los módulos de Angular y del HTML autónomo coinciden y sus hashes se verificaron.
+
+PASS new document stage1 gate
+PASS Faro victory signal -> stage2 checkpoint
+PASS NODO expired timer -> retry button -> fresh run
+PASS NODO clickable GAME OVER
+PASS NODO keyboard retry
+PASS saved NODO entry resumes fresh run
+PASS NODO victory signal preserved across new document
+PASS mission3 credential restored
+PASS final mission capture/retry guard
+PASS final mission capture/retry camera
+PASS final mission capture/retry laser
+PASS final mission shadow failure and clickable game over
+PASS final mission credential validation
+PASS final mission victory transition (invoked victory handler)
+PASS stage4 preserved after new document
+PASS server restart resets checkpoint and begins stage0
+PASS Faro forced loss -> visible retry button -> fresh mission
+
+Metodología y límites:
+- Chromium con Canvas; se cargó el HTML real servido por Node en documentos de prueba. La política del navegador de este entorno bloqueó la navegación HTTP directa. Para probar la restauración se simuló la API localStorage entre documentos. El proceso Node y los identificadores de sesión sí se reiniciaron realmente. Debe comprobarse localStorage nativo con Chrome o Edge en el equipo del usuario.
+- Se activaron programáticamente los eventos de derrota y algunas señales de victoria; los reintentos se realizaron con los botones reales y teclado. No se completaron manualmente todos los acertijos, ni toda la historia.
+- No se validó una GPU física, el rendimiento de un equipo concreto ni la compilación Angular. La prueba del Faro se hizo con su HTML revisado, después de la prueba de integración.

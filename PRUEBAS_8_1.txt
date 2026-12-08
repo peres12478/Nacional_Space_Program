@@ -1,0 +1,110 @@
+NSP 8.1 - resultados de pruebas
+48 comprobaciones de integracion (servidor SQLite real y navegador Chromium mediante puente). 5 pruebas unitarias del backend. Total: 53.
+Los datos de resultados de MediaWiki se simularon porque el entorno no pudo conectarse a Wikipedia. Angular/Jasmine/Karma preparados pero no ejecutados.
+
+PASS Invalid password denied
+PASS Original account/email
+PASS No password/hash returned
+PASS Unauthenticated read denied
+PASS Invalid email denied
+PASS Registration
+PASS Duplicate user denied
+PASS Duplicate email denied
+PASS Save NODO
+PASS Account isolation
+PASS Invalid save denied
+PASS Stale revision denied
+PASS Old token expires
+PASS Restart preserves NODO
+PASS New account persists
+PASS Login first
+PASS Login accepts email label
+PASS Removed tagline
+PASS Exactly three registration fields
+PASS Two portal choices
+PASS API results rendered
+PASS Register enters NSP
+PASS Simplified game title
+PASS Browser UI save acknowledged by real server
+PASS Pause mode
+PASS Simulation frozen
+PASS Resume world
+PASS Pause exit returns to portal
+PASS Pause exit retains progress
+PASS Reload restores progress
+PASS Prepare Faro via API
+PASS Faro pauses
+PASS Faro resumes
+PASS Faro exit returns to portal
+PASS Faro mission retained
+PASS Perezi resumes NODO
+PASS NODO has no parent pause
+PASS Prepare stage 3 via API
+PASS NODO credential restored
+PASS Escape mission has no pause
+PASS Key interaction activates checkpoint
+PASS Checkpoint stored in SQLite
+PASS Shadow defeat checkpoint button
+PASS Retry restores key, gate, lifts, blackout
+PASS Restart restores checkpoint
+PASS Checkpoint resume button
+PASS Resume key after restart
+PASS No browser JS exceptions
+PAGE ERRORS []
+
+--- Unitarias ---
+
+> nsp-hub-angular@8.1.0 test
+> node --experimental-strip-types --test tests/spec/*.spec.ts
+
+TAP version 13
+# (node:5136) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5136) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp81_work/tests/spec/astronomy.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp81_work/package.json.
+# Subtest: consulta real por Fetch: URL, parametros, orden y resultados normalizados
+ok 1 - consulta real por Fetch: URL, parametros, orden y resultados normalizados
+  ---
+  duration_ms: 2.393131
+  type: 'test'
+  ...
+# Subtest: consulta vacia, excesiva o sin conexion
+ok 2 - consulta vacia, excesiva o sin conexion
+  ---
+  duration_ms: 1.926357
+  type: 'test'
+  ...
+# Subtest: sin resultados no inventa articulos
+ok 3 - sin resultados no inventa articulos
+  ---
+  duration_ms: 1.284462
+  type: 'test'
+  ...
+# (node:5137) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:5137) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp81_work/tests/spec/login.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp81_work/package.json.
+# (node:5137) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cuenta original inicia por nombre y correo sin distinguir mayusculas
+ok 4 - cuenta original inicia por nombre y correo sin distinguir mayusculas
+  ---
+  duration_ms: 308.437424
+  type: 'test'
+  ...
+# Subtest: usuario nuevo entra por correo y nombre y tiene su propia partida
+ok 5 - usuario nuevo entra por correo y nombre y tiene su propia partida
+  ---
+  duration_ms: 154.203039
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 661.099683

@@ -1,0 +1,38 @@
+NSP 8.0 - Verificacion automatizada
+
+Node.js 22.16.0; SQLite real en un directorio temporal. Se reinicio el proceso del servidor varias veces sin borrar la base. Chromium headless, Canvas, viewport 1280 x 800. La red directa del navegador a localhost estaba bloqueada por la politica del entorno; se uso un puente de fetch a la API real y almacenamiento de navegador simulado para las pruebas de interfaz. Se preparo programaticamente el estado previo a la llave para ejercer la interaccion real y la derrota. No equivale a una partida manual completa. No se ejecuto el build Angular ni WebGL en GPU fisica.
+
+PASS Invalid password denied
+PASS Original account/email
+PASS No password/hash returned
+PASS Unauthenticated read denied
+PASS Invalid email denied
+PASS Registration
+PASS Duplicate user denied
+PASS Duplicate email denied
+PASS Save NODO
+PASS Account isolation
+PASS Invalid save denied
+PASS Stale revision denied
+PASS Old token expires
+PASS Restart preserves NODO
+PASS New account persists
+PASS Login first
+PASS Exactly three registration fields
+PASS Register enters NSP
+PASS Browser UI save acknowledged by real server
+PASS Reload restores progress
+PASS Perezi resumes NODO
+PASS Prepare stage 3 via API
+PASS NODO credential restored
+PASS Key interaction activates checkpoint
+PASS Checkpoint stored in SQLite
+PASS Shadow defeat checkpoint button
+PASS Retry restores key, gate, lifts, blackout
+PASS Restart restores checkpoint
+PASS Checkpoint resume button
+PASS Resume key after restart
+PASS No browser JS exceptions
+PAGE ERRORS []
+
+Los datos de prueba no se distribuyen.

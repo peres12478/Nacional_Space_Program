@@ -1,0 +1,205 @@
+NSP 8.3 | Resultados de verificación
+
+14 pruebas unitarias Node/TypeScript y 81 comprobaciones de integración en navegador.
+El backend SQLite se ejecutó con una carpeta temporal; no se incluye ninguna base de datos de pruebas.
+Las consultas astronómicas y las miniaturas se simularon. Las pruebas de navegador usaron un puente al backend local, con WebGL desactivado. Angular no se compiló ni se ejecutaron las pruebas Karma. No se realizó una partida manual completa.
+
+PRUEBAS UNITARIAS
+
+> nsp-hub-angular@8.3.0 test
+> node --experimental-strip-types --test tests/spec/*.spec.ts
+
+TAP version 13
+# (node:7931) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7931) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp83_work/tests/spec/astronomy.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp83_work/package.json.
+# Subtest: consulta real por Fetch: URL, parametros, orden y resultados normalizados
+ok 1 - consulta real por Fetch: URL, parametros, orden y resultados normalizados
+  ---
+  duration_ms: 1.977433
+  type: 'test'
+  ...
+# Subtest: consulta vacia, excesiva o sin conexion
+ok 2 - consulta vacia, excesiva o sin conexion
+  ---
+  duration_ms: 1.631573
+  type: 'test'
+  ...
+# Subtest: sin resultados no inventa articulos
+ok 3 - sin resultados no inventa articulos
+  ---
+  duration_ms: 0.886209
+  type: 'test'
+  ...
+# Subtest: APOD usa nuevo endpoint, créditos y URL de imagen
+ok 4 - APOD usa nuevo endpoint, créditos y URL de imagen
+  ---
+  duration_ms: 0.915823
+  type: 'test'
+  ...
+# Subtest: NeoWs normaliza datos y no confunde valores ausentes con cero
+ok 5 - NeoWs normaliza datos y no confunde valores ausentes con cero
+  ---
+  duration_ms: 1.588274
+  type: 'test'
+  ...
+# Subtest: HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+ok 6 - HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+  ---
+  duration_ms: 4.107874
+  type: 'test'
+  ...
+# Subtest: cada fuente comunica errores y límites sin inventar contenido
+ok 7 - cada fuente comunica errores y límites sin inventar contenido
+  ---
+  duration_ms: 1.395517
+  type: 'test'
+  ...
+# Subtest: Wikipedia solicita miniaturas libres y conserva el enlace a los créditos
+ok 8 - Wikipedia solicita miniaturas libres y conserva el enlace a los créditos
+  ---
+  duration_ms: 0.478282
+  type: 'test'
+  ...
+# (node:7932) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7932) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp83_work/tests/spec/faro-menu.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp83_work/package.json.
+# Subtest: Faro entrance declares only the three navigation actions
+ok 9 - Faro entrance declares only the three navigation actions
+  ---
+  duration_ms: 1.313995
+  type: 'test'
+  ...
+# Subtest: controls toggle by click or Escape only in the intro
+ok 10 - controls toggle by click or Escape only in the intro
+  ---
+  duration_ms: 0.552512
+  type: 'test'
+  ...
+# Subtest: serialized iframe bridge mounts the same component
+ok 11 - serialized iframe bridge mounts the same component
+  ---
+  duration_ms: 2.367714
+  type: 'test'
+  ...
+# (node:7933) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7933) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp83_work/tests/spec/login.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp83_work/package.json.
+# (node:7933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cuenta original inicia por nombre y correo sin distinguir mayusculas
+ok 12 - cuenta original inicia por nombre y correo sin distinguir mayusculas
+  ---
+  duration_ms: 206.389176
+  type: 'test'
+  ...
+# Subtest: usuario nuevo entra por correo y nombre y tiene su propia partida
+ok 13 - usuario nuevo entra por correo y nombre y tiene su propia partida
+  ---
+  duration_ms: 117.189844
+  type: 'test'
+  ...
+# Subtest: reinicio de historia terminada mantiene cuenta, revision y aislamiento
+ok 14 - reinicio de historia terminada mantiene cuenta, revision y aislamiento
+  ---
+  duration_ms: 83.49029
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 608.627787
+
+PRUEBAS DE INTEGRACIÓN
+PASS Invalid password denied
+PASS Original account/email
+PASS No password/hash returned
+PASS Unauthenticated read denied
+PASS Invalid email denied
+PASS Registration
+PASS Duplicate user denied
+PASS Duplicate email denied
+PASS Save NODO
+PASS Account isolation
+PASS Invalid save denied
+PASS Stale revision denied
+PASS Old token expires
+PASS Restart preserves NODO
+PASS New account persists
+PASS Login first
+PASS Login accepts email label
+PASS Removed tagline
+PASS Exactly three registration fields
+PASS Two portal choices
+PASS API results rendered
+PASS Wiki reading column: left edges, image below paragraph, results stacked
+PASS Wiki image credits linked
+PASS Wiki mobile layout: same reading order
+PASS Wiki mobile no horizontal scroll
+PASS API section apod
+PASS APOD image below explanation and left aligned
+PASS API section asteroids
+PASS Catalog fields vertical asteroids
+PASS API section black-holes
+PASS Catalog fields vertical black-holes
+PASS Register enters NSP
+PASS Simplified game title
+PASS Story controls open
+PASS Story controls close with Escape
+PASS Story home returns to portal
+PASS Browser UI save acknowledged by real server
+PASS Pause mode
+PASS Simulation frozen
+PASS Pause controls visible
+PASS Resume world
+PASS Pause exit returns to portal
+PASS Pause exit retains progress
+PASS Reload restores progress
+PASS Prepare Faro via API
+PASS Faro custom intro title
+PASS Faro exactly three intro buttons
+PASS Faro controls initially hidden
+PASS Faro still in intro
+PASS Faro buttons centered
+PASS Faro controls open by button
+PASS Faro controls close with Escape
+PASS Faro intro home returns to portal
+PASS Faro intro home retains mission
+PASS Faro intro reopens
+PASS Faro Jugar begins mission
+PASS Faro pauses
+PASS Faro resumes
+PASS Faro exit returns to portal
+PASS Faro mission retained
+PASS Perezi resumes NODO
+PASS NODO has no parent pause
+PASS Prepare stage 3 via API
+PASS NODO credential restored
+PASS Escape mission has no pause
+PASS Key interaction activates checkpoint
+PASS Checkpoint stored in SQLite
+PASS Shadow defeat checkpoint button
+PASS Retry restores key, gate, lifts, blackout
+PASS Restart restores checkpoint
+PASS Checkpoint resume button
+PASS Resume key after restart
+PASS No browser JS exceptions
+PASS Prepare FIN via API
+PASS Ending not visible immediately
+PASS Ending shows two actions after 5 seconds
+PASS Ending home keeps finished story
+PASS Replay starts at stage 0
+PASS Replay new progress in SQLite
+PASS Other account unaffected
+PASS No browser JS exceptions after ending
+PAGE ERRORS []

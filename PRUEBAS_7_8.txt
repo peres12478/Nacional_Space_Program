@@ -1,0 +1,34 @@
+NSP 7.8 - Auditoria de iluminacion de El Faro
+
+Pruebas en Chromium headless con renderizador Canvas. La prueba que solicito WebGL tambien selecciono Canvas; no se pudo validar el shader en una GPU fisica. El JavaScript se verifico con node --check. Las vistas se colocaron mediante controles de prueba no incluidos en el juego. No se completo una partida manual.
+
+PASS - La torre conserva colision, oclusion de camara y bloqueo de vision; no bloquea su propia fuente de luz.
+PASS - 360 direcciones x 9 distancias: peso de luz de suelo nulo fuera de la costa y peso nulo de luz horizontal al nivel de la linterna.
+PASS - CIRCULO: 5 de 9 muestras con luz directa, sin oclusor real ni sombra en el mapa; las 9 estaban bloqueadas por la torre en 7.7.
+PASS - TRIANGULO, CUADRADO y CRUZ: 6 de 9 muestras con luz directa en cada sector. Las muestras restantes pueden estar en sombra de los refugios u otros objetos.
+PASS - Comparacion de capturas con haz encendido y girado al lado opuesto: aumento de luminancia media RGB en un recorte de suelo de 24 x 24 px.
+  Circulo: 40.0 -> 119.8
+  Triangulo: 34.1 -> 131.7
+  Cuadrado: 27.9 -> 128.7
+  Cruz: 44.9 -> 127.8
+PASS - Apagon oculta el volumen del haz y desactiva deteccion.
+PASS - Hashes de los modulos verificados; demo y fuente Angular sincronizados. NODO, tercera mision y motor principal sin cambios respecto de 7.7.
+
+REGRESION DE INTEGRACION
+Las derrotas y victorias se activaron programaticamente; las pruebas de guardado usan almacenamiento simulado en el contexto del navegador de pruebas.
+PASS new document stage1 gate
+PASS Faro victory signal -> stage2 checkpoint
+PASS NODO expired timer -> retry button -> fresh run
+PASS NODO clickable GAME OVER
+PASS NODO keyboard retry
+PASS saved NODO entry resumes fresh run
+PASS NODO victory signal preserved across new document
+PASS mission3 credential restored
+PASS final mission capture/retry guard
+PASS final mission capture/retry camera
+PASS final mission capture/retry laser
+PASS final mission shadow failure and clickable game over
+PASS final mission credential validation
+PASS final mission victory transition (invoked victory handler)
+PASS stage4 preserved after new document
+PASS server restart resets checkpoint and begins stage0

@@ -1,0 +1,38 @@
+NSP 7.7 - Pruebas de regresion
+
+Pruebas automatizadas en Chromium sin interfaz. Las derrotas y algunas victorias se activaron desde el banco de pruebas para verificar los reinicios y transiciones. La prueba de almacenamiento se realiza en un contexto de prueba; no equivale a una partida completa en un equipo fisico. Se verificaron los niveles y la continuidad del audio mediante Web Audio, no mediante escucha humana.
+
+NODO / ARRAY
+PASS complete public and backend port puzzles using actual buttons
+PASS stabilize and zero clue display
+PASS exactly two recovered digits, explicit next file
+PASS premature verify explains missing file
+PASS decrypt out of order: read fourth digit then resume missing third
+PASS persistent guide survives interference, repeat and clear
+PASS verify wrong then correct, exit, actual mission handoff
+PASS decryption-first and leading zero on mobile viewport
+
+MEZCLA DE AUDIO Y PANTALLAS GAME OVER
+PASS Faro audio context active; ambience ducks, double heartbeat persists in quiet
+PASS Faro centered retry desktop and short landscape, actual restart
+PASS NODO centered retry desktop/mobile
+PASS final mission centered retry desktop/landscape, retains credential and restarts
+
+INTEGRACION Y GUARDADO
+PASS new document stage1 gate
+PASS Faro victory signal -> stage2 checkpoint
+PASS NODO expired timer -> retry button -> fresh run
+PASS NODO clickable GAME OVER
+PASS NODO keyboard retry
+PASS saved NODO entry resumes fresh run
+PASS NODO victory signal preserved across new document
+PASS mission3 credential restored
+PASS final mission capture/retry guard
+PASS final mission capture/retry camera
+PASS final mission capture/retry laser
+PASS final mission shadow failure and clickable game over
+PASS final mission credential validation
+PASS final mission victory transition (invoked victory handler)
+PASS stage4 preserved after new document
+PASS server restart resets checkpoint and begins stage0
+

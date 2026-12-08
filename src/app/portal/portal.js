@@ -1,0 +1,13 @@
+import { PORTAL_HTML } from '../generated-templates.js';
+import { mountEncyclopedia } from '../encyclopedia/encyclopedia.js';
+export function bindPortal(host,mountGame,{mountLibrary=mountEncyclopedia,fetcher=globalThis.fetch}={}){
+ const screen=host.querySelector('.portal-screen'),user=screen.querySelector('[data-portal-user]'),play=screen.querySelector('[data-portal-play]'),status=screen.querySelector('[data-portal-status]'),slot=document.createElement('div');slot.className='portal-slot';slot.hidden=true;host.append(slot);user.textContent='Cuenta: '+(window.__NSP_AUTH_USER||'');let child=null,busy=false,disposed=false;
+ function home(){if(disposed)return;child?.destroy();child=null;slot.replaceChildren();slot.hidden=true;screen.hidden=false;status.hidden=true;play.disabled=false;play.focus({preventScroll:true});}
+ function replay(progress){if(disposed)return;child?.destroy();child=null;slot.replaceChildren();window.__NSP_AUTH={...window.__NSP_AUTH,progress};screen.hidden=true;slot.hidden=false;try{child=mountGame(slot);child.start();}catch(e){home();status.hidden=false;status.textContent='Partida reiniciada. Pulsa Jugar para comenzar.';}}
+ window.__NSP_HOME=home;window.__NSP_REPLAY=replay;
+ async function openGame(){if(busy||disposed)return;busy=true;play.disabled=true;status.hidden=false;status.textContent='Recuperando tu partida…';try{const auth=window.__NSP_AUTH;const r=await fetcher('/api/progress',{headers:{Authorization:'Bearer '+auth.token},cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('No se pudo recuperar tu partida. Inténtalo de nuevo.');const progress=await r.json();if(disposed)return;window.__NSP_AUTH={...auth,progress};screen.hidden=true;slot.hidden=false;child=mountGame(slot);}catch(e){if(!disposed){slot.hidden=true;screen.hidden=false;status.hidden=false;status.textContent=e.message||'No se pudo abrir el juego.';}}finally{busy=false;play.disabled=false;}}
+ function openLibrary(){if(busy||disposed)return;screen.hidden=true;slot.hidden=false;child=mountLibrary(slot,{token:window.__NSP_AUTH.token,onBack:home,fetcher});}
+ function click(e){const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-portal-play'))void openGame();else if(b.hasAttribute('data-portal-library'))openLibrary();else if(b.hasAttribute('data-portal-logout'))window.__NSP_LOGOUT?.();}
+ screen.addEventListener('click',click);return {destroy(){disposed=true;screen.removeEventListener('click',click);child?.destroy();slot.remove();if(window.__NSP_HOME===home)delete window.__NSP_HOME;if(window.__NSP_REPLAY===replay)delete window.__NSP_REPLAY;}};
+}
+export function mountPortalUI(host,mountGame){host.innerHTML=PORTAL_HTML;return bindPortal(host,mountGame);}

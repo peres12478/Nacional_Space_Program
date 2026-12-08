@@ -1,0 +1,173 @@
+NSP 8.2 - RESULTADOS DE PRUEBAS
+10 pruebas unitarias de backend; 63 comprobaciones de integración, sin excepciones de JavaScript.
+Las APIs externas fueron simuladas en las pruebas; intento directo sin conexión. El servidor y SQLite sí fueron reales. Angular pendiente de compilar.
+
+
+> nsp-hub-angular@8.2.0 test
+> node --experimental-strip-types --test tests/spec/*.spec.ts
+
+TAP version 13
+# (node:6803) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6803) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp82_work/tests/spec/astronomy.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp82_work/package.json.
+# Subtest: consulta real por Fetch: URL, parametros, orden y resultados normalizados
+ok 1 - consulta real por Fetch: URL, parametros, orden y resultados normalizados
+  ---
+  duration_ms: 6.043482
+  type: 'test'
+  ...
+# Subtest: consulta vacia, excesiva o sin conexion
+ok 2 - consulta vacia, excesiva o sin conexion
+  ---
+  duration_ms: 1.221138
+  type: 'test'
+  ...
+# Subtest: sin resultados no inventa articulos
+ok 3 - sin resultados no inventa articulos
+  ---
+  duration_ms: 1.018507
+  type: 'test'
+  ...
+# Subtest: APOD usa nuevo endpoint, créditos y URL de imagen
+ok 4 - APOD usa nuevo endpoint, créditos y URL de imagen
+  ---
+  duration_ms: 0.662878
+  type: 'test'
+  ...
+# Subtest: NeoWs normaliza datos y no confunde valores ausentes con cero
+ok 5 - NeoWs normaliza datos y no confunde valores ausentes con cero
+  ---
+  duration_ms: 0.925198
+  type: 'test'
+  ...
+# Subtest: HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+ok 6 - HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+  ---
+  duration_ms: 0.857918
+  type: 'test'
+  ...
+# Subtest: cada fuente comunica errores y límites sin inventar contenido
+ok 7 - cada fuente comunica errores y límites sin inventar contenido
+  ---
+  duration_ms: 1.923605
+  type: 'test'
+  ...
+# (node:6804) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6804) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp82_work/tests/spec/login.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp82_work/package.json.
+# (node:6804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cuenta original inicia por nombre y correo sin distinguir mayusculas
+ok 8 - cuenta original inicia por nombre y correo sin distinguir mayusculas
+  ---
+  duration_ms: 224.81881
+  type: 'test'
+  ...
+# Subtest: usuario nuevo entra por correo y nombre y tiene su propia partida
+ok 9 - usuario nuevo entra por correo y nombre y tiene su propia partida
+  ---
+  duration_ms: 148.898537
+  type: 'test'
+  ...
+# Subtest: reinicio de historia terminada mantiene cuenta, revision y aislamiento
+ok 10 - reinicio de historia terminada mantiene cuenta, revision y aislamiento
+  ---
+  duration_ms: 85.552033
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 603.411659
+
+PASS Invalid password denied
+PASS Original account/email
+PASS No password/hash returned
+PASS Unauthenticated read denied
+PASS Invalid email denied
+PASS Registration
+PASS Duplicate user denied
+PASS Duplicate email denied
+PASS Save NODO
+PASS Account isolation
+PASS Invalid save denied
+PASS Stale revision denied
+PASS Old token expires
+PASS Restart preserves NODO
+PASS New account persists
+PASS Login first
+PASS Login accepts email label
+PASS Removed tagline
+PASS Exactly three registration fields
+PASS Two portal choices
+PASS API results rendered
+PASS API section apod
+PASS API section asteroids
+PASS API section black-holes
+PASS Register enters NSP
+PASS Simplified game title
+PASS Story controls open
+PASS Story controls close with Escape
+PASS Story home returns to portal
+PASS Browser UI save acknowledged by real server
+PASS Pause mode
+PASS Simulation frozen
+PASS Pause controls visible
+PASS Resume world
+PASS Pause exit returns to portal
+PASS Pause exit retains progress
+PASS Reload restores progress
+PASS Prepare Faro via API
+PASS Faro pauses
+PASS Faro resumes
+PASS Faro exit returns to portal
+PASS Faro mission retained
+PASS Perezi resumes NODO
+PASS NODO has no parent pause
+PASS Prepare stage 3 via API
+PASS NODO credential restored
+PASS Escape mission has no pause
+PASS Key interaction activates checkpoint
+PASS Checkpoint stored in SQLite
+PASS Shadow defeat checkpoint button
+PASS Retry restores key, gate, lifts, blackout
+PASS Restart restores checkpoint
+PASS Checkpoint resume button
+PASS Resume key after restart
+PASS No browser JS exceptions
+PASS Prepare FIN via API
+PASS Ending not visible immediately
+PASS Ending shows two actions after 5 seconds
+PASS Ending home keeps finished story
+PASS Replay starts at stage 0
+PASS Replay new progress in SQLite
+PASS Other account unaffected
+PASS No browser JS exceptions after ending
+PAGE ERRORS []
+
+[
+  {
+    status: 'rejected',
+    error: 'No se pudo consultar Wikipedia. Comprueba Internet y vuelve a intentarlo.'
+  },
+  {
+    status: 'rejected',
+    error: 'No se pudo consultar NASA APOD. Comprueba Internet y vuelve a intentarlo.'
+  },
+  {
+    status: 'rejected',
+    error: 'No se pudo consultar NASA NeoWs. Comprueba Internet y vuelve a intentarlo.'
+  },
+  {
+    status: 'rejected',
+    error: 'No se pudo consultar HEASARC. Comprueba Internet y vuelve a intentarlo.'
+  }
+]
