@@ -1,5 +1,16 @@
-# NSP 8.5 — National Space Program
+# NSP 8.6 — National Space Program
 
+
+
+## Novedades 8.6: búsqueda astronómica, audio y pausa
+
+- Wikipedia: se elimina la restricción `deepcat` de la consulta, que podía descartar artículos válidos. Se recuperan resultados con metadatos, extractos y categorías y se filtra por temática a posteriori. No se incluyen artículos locales de relleno. La clasificación temática es heurística: puede requerir ajustes con consultas reales.
+- NASA Exoplanet Archive: nueva consulta TAP mediante Fetch para exoplanetas y sus nombres. Sus resultados incluyen enlaces a las fichas científicas. Wikipedia y NASA se consultan en paralelo cuando procede; si una fuente falla, se muestran los resultados disponibles de la otra, indicando el fallo. Documentación: https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html y https://www.mediawiki.org/wiki/Extension:TextExtracts .
+- Login, portal y enciclopedia: ambiente espacial original sintetizado mediante Web Audio, de volumen bajo, sin botón de silencio. `src/app/ambient-audio.js` inicia el audio con una interacción autorizada por el navegador y lo libera al salir de la sección. El ambiente no se mezcla con el audio del juego.
+- Pausas: `src/game/pointer-lock.js` coordina la captura del ratón; Continuar no reanuda la simulación hasta recibir confirmación del navegador. Si la captura falla, permanece el menú de pausa con un mensaje para reintentar, no una pantalla de error de misión. La pérdida de captura durante el juego abre la pausa. Si una transición automática no puede recuperar el puntero por las políticas del navegador, espera a que el usuario pulse Continuar. Los controles táctiles no necesitan Pointer Lock. NODO y la misión final conservan sus reglas sin pausa.
+- El Faro: victoria centrada horizontal y verticalmente, con el mensaje «Volviendo al mundo principal…» debajo del título. Se conserva la transición y el guardado. Los módulos NODO e Infiltración permanecen idénticos a 8.5, comprobados mediante SHA-256.
+- Verificación: `npm test` (31 pruebas unitarias aprobadas); `npm run test:browser` (64 comprobaciones de integración, 0 errores JavaScript). Se ejercitó la captura real de ratón en Chromium, dos ciclos de pausa por escenario, rechazo de captura simulado, reintento y transición de victoria provocada por el arnés de pruebas. Se conserva el puente para rutas/almacenamiento del navegador, con Node y SQLite reales. Las consultas astronómicas utilizaron respuestas de prueba; el entorno no pudo resolver DNS de Wikipedia. No se compiló Angular ni se verificó el volumen por altavoces físicos o una partida completa. Véase `PRUEBAS_8_6.txt`.
+- Antes de actualizar, detén el servidor anterior y conserva/copia la carpeta `data/` completa en el proyecto nuevo. Ejecuta `INICIAR_NSP.bat` o, para Angular, `INICIAR_ANGULAR.bat`.
 
 ## Novedades 8.5: rutas, sesion y enciclopedia
 

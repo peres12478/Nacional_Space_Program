@@ -1,8 +1,10 @@
+import { mountMenuAmbience } from './ambient-audio.js';
 import { PORTAL_HTML } from './generated-templates.js';
 import { createAuthenticatedApp } from '../login/login.js';
 import { routeInfo, SOURCE_PATHS, pathForGameState, missionAllowed } from './navigation.js';
 // Mount only the active screen. The game engine is supplied lazily by Angular.
 export function mountRouteView(host,route,{auth,navigate,mountGame,mountLibrary}){
+ const ambience=['login','portal','library'].includes(route.kind)?mountMenuAmbience():null;
  let disposed=false,child=null,interval=null,game=null,gamePath=route.path,session=auth.getSession(),leaving=false,constructing=false;
  const go=(url,replace=false)=>{if(!disposed)navigate(url,replace);};
  const home=()=>go('/inicio');
@@ -29,5 +31,5 @@ export function mountRouteView(host,route,{auth,navigate,mountGame,mountLibrary}
   // Store the listener so a page transition removes it without affecting other routes.
   child=(()=>{const mounted=child;return{destroy(){window.removeEventListener('focus',verify);mounted?.destroy();}};})();
  }
- return {updateGameRoute(next){if(disposed||route.kind!=='game')return;const wanted=routeInfo(next).path;if(wanted!==gamePath&&!constructing){go(gamePath,true);}},async canLeave(){if(leaving||auth.getPhase()==='anonymous')return true;leaving=true;try{await game?.flush?.();return true;}catch(e){return false;}finally{leaving=false;}},destroy(){disposed=true;clearInterval(interval);child?.destroy();game?.destroy();if(window.__NSP_HOME===home)delete window.__NSP_HOME;if(window.__NSP_LOGOUT===logout)delete window.__NSP_LOGOUT;if(route.kind!=='login'){delete window.__NSP_REPLAY;delete window.__NSP_AUTH;delete window.__NSP_AUTH_USER;}host.replaceChildren();}};
+ return {updateGameRoute(next){if(disposed||route.kind!=='game')return;const wanted=routeInfo(next).path;if(wanted!==gamePath&&!constructing){go(gamePath,true);}},async canLeave(){if(leaving||auth.getPhase()==='anonymous')return true;leaving=true;try{await game?.flush?.();return true;}catch(e){return false;}finally{leaving=false;}},destroy(){disposed=true;ambience?.destroy();clearInterval(interval);child?.destroy();game?.destroy();if(window.__NSP_HOME===home)delete window.__NSP_HOME;if(window.__NSP_LOGOUT===logout)delete window.__NSP_LOGOUT;if(route.kind!=='login'){delete window.__NSP_REPLAY;delete window.__NSP_AUTH;delete window.__NSP_AUTH_USER;}host.replaceChildren();}};
 }
