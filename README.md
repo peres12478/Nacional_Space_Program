@@ -1,4 +1,24 @@
-# NSP 8.3 — National Space Program
+# NSP 8.5 — National Space Program
+
+
+## Novedades 8.5: rutas, sesion y enciclopedia
+
+- `INICIAR_NSP.bat`: servidor y version directa con History API. `INICIAR_ANGULAR.bat`: instala dependencias, compila Angular y usa Angular Router con componentes y carga diferida del motor. No es necesario ejecutar los dos servidores.
+- Rutas publicas `/login`, `/registro`; privadas `/inicio`, `/wikipedia`, `/wikipedia/articulo/:id`, `/wikipedia/imagen-del-dia`, `/wikipedia/asteroides`, `/wikipedia/agujeros-negros`, `/juego`, `/juego/faro`, `/juego/nodo`, `/juego/infiltracion`. `/panel` y `/enciclopedia` se redirigen a las nuevas rutas. La progresion del juego restringe las misiones disponibles.
+- La sesion se valida en el servidor y se conserva durante 30 dias en SQLite mediante tokens con hash. La sesion anterior a esta actualizacion puede requerir iniciar sesion una vez. Visitar `/login` muestra el formulario y permite continuar una sesion vigente. Cerrar sesion invalida el token. Un nuevo login revoca el token anterior de la misma cuenta.
+- Antes de actualizar, detiene el servidor anterior y conserva/copia la carpeta `data/` completa a la raiz del proyecto nuevo. No se incluye ninguna base de datos de pruebas.
+- Enciclopedia: resultados breves y enlazados, filtro astronomico por categorias y contenido (puede haber falsos positivos/negativos), articulos con URL propia, temas automatico/claro/oscuro persistentes, imagen APOD primero y explicacion expandible. HEASARC admite CSV y VOTable XML TABLEDATA. Se conservan las consultas Fetch a las fuentes reales.
+- Favicon de cohete en `src/favicon.svg`; portal ajustado a la ventana, sin desbordamiento. La lectura de articulos largos conserva desplazamiento vertical.
+- Verificacion: 24 pruebas unitarias (`npm test`) y 44 comprobaciones de integracion (`npm run test:browser`, requiere Python, Playwright y Chromium; el script de prueba usa `/usr/bin/chromium` y rutas temporales de Linux). La integracion uso un servidor Node y SQLite reales, un puente de navegador con History API/almacenamiento simulados y respuestas astronomicas de prueba. No se verificaron APIs externas en directo ni compilacion Angular por las restricciones de red. No se repitieron las suites completas de versiones anteriores ni una partida manual completa. Vease `PRUEBAS_8_5.txt`.
+
+## Novedades 8.4: autenticacion y rutas de Angular
+
+- `src/app/guards/auth.guard.ts`: `authGuard` protege `/panel` y `guestGuard` redirige una sesion autenticada desde `/login`.
+- `src/app/auth.service.ts`: servicio Angular con Signals para el estado de la sesion; utiliza `src/login/auth-session.js` para autenticar, registrar, verificar y cerrar la sesion con Fetch. La demo directa comparte esta misma logica, sin depender del router Angular.
+- `src/app/app.routes.ts` y `src/app/app.config.ts`: rutas y configuracion de Angular; `app.component.html` contiene el `router-outlet`. El panel contiene el portal, enciclopedia y juego con su navegacion interna existente.
+- El servidor valida todos los tokens de las APIs. El guard protege la navegacion del cliente, pero no sustituye la autorizacion del servidor. La base SQLite y el esquema de partidas se mantienen intactos.
+- Pruebas: `npm test` (20 aprobadas), `npm run test:browser` (81 aprobadas; navegador con puente hacia el servidor real y respuestas astronomicas simuladas). Se agrego `src/app/guards/auth.guard.spec.ts` para `npm run test:angular`; su ejecucion y la compilacion requieren instalar dependencias Angular. En este entorno npm no pudo resolver el registro ni tenia paquetes Angular en cache.
+- Para utilizar las rutas Angular reales: `INICIAR_ANGULAR.bat` (o `npm install` y `npm run start:angular`). `INICIAR_NSP.bat` sigue siendo la version directa compatible, sin instalacion Angular. Conserva tu carpeta `data/`.
 
 ## Novedades 8.3: menú de El Faro y enciclopedia
 

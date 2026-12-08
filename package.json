@@ -1,6 +1,6 @@
 {
   "name": "nsp-hub-angular",
-  "version": "8.3.0",
+  "version": "8.5.0",
   "private": true,
   "scripts": {
     "start": "node server.cjs",
@@ -12,7 +12,7 @@
     "prebuild": "node scripts/generate-templates.cjs",
     "test": "node --experimental-strip-types --test tests/spec/*.spec.ts",
     "test:angular": "ng test --watch=false --browsers=ChromeHeadless",
-    "test:browser": "python tests/test_integration.py"
+    "test:browser": "python tests/test_routes_85.py"
   },
   "dependencies": {
     "@angular/core": "~19.2.0",
@@ -21,7 +21,8 @@
     "@angular/platform-browser": "~19.2.0",
     "rxjs": "~7.8.1",
     "tslib": "^2.3.0",
-    "zone.js": "~0.15.0"
+    "zone.js": "~0.15.0",
+    "@angular/router": "~19.2.0"
   },
   "devDependencies": {
     "@angular/cli": "~19.2.0",

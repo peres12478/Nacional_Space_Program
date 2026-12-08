@@ -24,12 +24,20 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "favicon.svg",
+                "input": "src",
+                "output": "/"
               }
             ],
             "styles": [
               "src/styles.css",
               "src/app/pause-menu/pause-menu.component.css",
-              "src/app/story-menu/story-menu.component.css"
+              "src/app/story-menu/story-menu.component.css",
+              "src/app/portal/portal.component.css",
+              "src/app/encyclopedia/encyclopedia.component.css",
+              "src/app/ending-menu/ending-menu.component.css"
             ]
           },
           "configurations": {
