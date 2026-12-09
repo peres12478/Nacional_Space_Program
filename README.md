@@ -1,5 +1,3 @@
-## Miguel Ángel Pérez García
-
 # National Space Program
 
 **Versión 8.9 · Proyecto educativo de astronomía y exploración interactiva**

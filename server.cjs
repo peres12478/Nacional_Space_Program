@@ -8,7 +8,9 @@ const db=require('./database.cjs');
 const {searchAstronomy,astronomyArticle,pictureOfDay,nearEarthObjects,highEnergySources}=require('./astronomy.cjs');
 const args = process.argv.slice(2);
 const angular = args.includes('--angular');
-const lan = args.includes('--lan');
+const production = process.env.NODE_ENV === 'production';
+const lan = args.includes('--lan') || production;
+const allowedOrigins = new Set((process.env.NSP_ALLOWED_ORIGINS || '').split(',').map(x=>x.trim()).filter(Boolean));
 const portArg = args.indexOf('--port');
 const port = Number(portArg >= 0 ? args[portArg + 1] : process.env.PORT || 4200);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Puerto invalido');
@@ -30,7 +32,8 @@ const server = http.createServer(async(req,res)=>{
   let pathname;
   try { pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname); } catch {res.writeHead(400,noCache);return res.end();}
   if(pathname.startsWith('/api/')){
-    const origin=req.headers.origin;if(origin&&origin!==`http://${req.headers.host}`&&origin!==`https://${req.headers.host}`)return json(res,403,{message:'Origen no permitido.'});
+    const origin=req.headers.origin;if(origin&&origin!==`http://${req.headers.host}`&&origin!==`https://${req.headers.host}`&&!allowedOrigins.has(origin))return json(res,403,{message:'Origen no permitido.'});
+    if(req.method==='GET'&&pathname==='/api/health')return json(res,200,{ok:true,service:'national-space-program'});
     const token=/^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization||'')?.[1];
     try{
       if(req.method==='POST'&&['/api/login','/api/register'].includes(pathname)){
