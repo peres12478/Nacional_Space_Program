@@ -1,3 +1,4 @@
+import { mountRocketLaunch } from './rocket-launch/rocket-launch.js';
 import { mountMenuAmbience } from './ambient-audio.js';
 import { PORTAL_HTML } from './generated-templates.js';
 import { createAuthenticatedApp } from '../login/login.js';
@@ -31,5 +32,6 @@ export function mountRouteView(host,route,{auth,navigate,mountGame,mountLibrary}
   // Store the listener so a page transition removes it without affecting other routes.
   child=(()=>{const mounted=child;return{destroy(){window.removeEventListener('focus',verify);mounted?.destroy();}};})();
  }
- return {updateGameRoute(next){if(disposed||route.kind!=='game')return;const wanted=routeInfo(next).path;if(wanted!==gamePath&&!constructing){go(gamePath,true);}},async canLeave(){if(leaving||auth.getPhase()==='anonymous')return true;leaving=true;try{await game?.flush?.();return true;}catch(e){return false;}finally{leaving=false;}},destroy(){disposed=true;ambience?.destroy();clearInterval(interval);child?.destroy();game?.destroy();if(window.__NSP_HOME===home)delete window.__NSP_HOME;if(window.__NSP_LOGOUT===logout)delete window.__NSP_LOGOUT;if(route.kind!=='login'){delete window.__NSP_REPLAY;delete window.__NSP_AUTH;delete window.__NSP_AUTH_USER;}host.replaceChildren();}};
+ const rocket=['login','portal','library'].includes(route.kind)?mountRocketLaunch(host):null;
+ return {updateGameRoute(next){if(disposed||route.kind!=='game')return;const wanted=routeInfo(next).path;if(wanted!==gamePath&&!constructing){go(gamePath,true);}},async canLeave(){if(leaving||auth.getPhase()==='anonymous')return true;leaving=true;try{await game?.flush?.();return true;}catch(e){return false;}finally{leaving=false;}},destroy(){disposed=true;rocket?.destroy();ambience?.destroy();clearInterval(interval);child?.destroy();game?.destroy();if(window.__NSP_HOME===home)delete window.__NSP_HOME;if(window.__NSP_LOGOUT===logout)delete window.__NSP_LOGOUT;if(route.kind!=='login'){delete window.__NSP_REPLAY;delete window.__NSP_AUTH;delete window.__NSP_AUTH_USER;}host.replaceChildren();}};
 }

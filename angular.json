@@ -37,7 +37,8 @@
               "src/app/story-menu/story-menu.component.css",
               "src/app/portal/portal.component.css",
               "src/app/encyclopedia/encyclopedia.component.css",
-              "src/app/ending-menu/ending-menu.component.css"
+              "src/app/ending-menu/ending-menu.component.css",
+              "src/app/rocket-launch/rocket-launch.component.css"
             ]
           },
           "configurations": {

@@ -1,6 +1,6 @@
 {
   "name": "nsp-hub-angular",
-  "version": "8.6.0",
+  "version": "8.9.0",
   "private": true,
   "scripts": {
     "start": "node server.cjs",
@@ -12,7 +12,9 @@
     "prebuild": "node scripts/generate-templates.cjs",
     "test": "node --experimental-strip-types --test tests/spec/*.spec.ts",
     "test:angular": "ng test --watch=false --browsers=ChromeHeadless",
-    "test:browser": "python tests/test_routes_86.py"
+    "test:browser": "python tests/test_routes_86.py",
+    "test:audio": "python tests/test_menu_audio.py",
+    "test:game-audio": "python tests/test_game_audio.py"
   },
   "dependencies": {
     "@angular/core": "~19.2.0",

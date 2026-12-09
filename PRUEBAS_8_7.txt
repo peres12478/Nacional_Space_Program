@@ -1,0 +1,302 @@
+NSP 8.7 - Revisión de audio ambiental y documentación
+
+34 pruebas unitarias aprobadas; 28 comprobaciones de navegador y servidor aprobadas.
+El AudioContext y los nodos de audio son nativos de Chromium. Se midió la amplitud RMS del canal maestro mediante un analizador; no se reprodujo el audio mediante altavoces físicos. La automatización habilita la activación de usuario; la prueba unitaria separada verifica el caso de ausencia de activación.
+El navegador utiliza un puente hacia el servidor Node real, almacenamiento simulado y datos astronómicos de prueba. No se comprobó Angular compilado ni las APIs externas en directo ni una partida completa. El motor, los minijuegos, la base de datos, las APIs y las rutas conservan sus bytes de 8.6.
+
+PRUEBAS UNITARIAS
+
+> nsp-hub-angular@8.7.0 test
+> node --experimental-strip-types --test tests/spec/*.spec.ts
+
+TAP version 13
+# (node:16778) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16778) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp87_work/tests/spec/ambient-audio.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp87_work/package.json.
+# Subtest: No activation: mount does not request playback; user activation starts one graph
+ok 1 - No activation: mount does not request playback; user activation starts one graph
+  ---
+  duration_ms: 265.361484
+  type: 'test'
+  ...
+# Subtest: Menu handoff reuses graph and no duplicate contexts; exit suspends and reentry resumes
+ok 2 - Menu handoff reuses graph and no duplicate contexts; exit suspends and reentry resumes
+  ---
+  duration_ms: 564.41635
+  type: 'test'
+  ...
+# Subtest: Hidden tab suspends and visible tab resumes only while a menu owns the audio
+ok 3 - Hidden tab suspends and visible tab resumes only while a menu owns the audio
+  ---
+  duration_ms: 288.156244
+  type: 'test'
+  ...
+# (node:16779) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16779) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp87_work/tests/spec/astronomy.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp87_work/package.json.
+# Subtest: consulta real por Fetch: URL, parametros, orden y resultados normalizados
+ok 4 - consulta real por Fetch: URL, parametros, orden y resultados normalizados
+  ---
+  duration_ms: 8.106675
+  type: 'test'
+  ...
+# Subtest: consulta vacia, excesiva o sin conexion
+ok 5 - consulta vacia, excesiva o sin conexion
+  ---
+  duration_ms: 1.811556
+  type: 'test'
+  ...
+# Subtest: sin resultados no inventa articulos
+ok 6 - sin resultados no inventa articulos
+  ---
+  duration_ms: 2.370789
+  type: 'test'
+  ...
+# Subtest: APOD usa nuevo endpoint, créditos y URL de imagen
+ok 7 - APOD usa nuevo endpoint, créditos y URL de imagen
+  ---
+  duration_ms: 0.561486
+  type: 'test'
+  ...
+# Subtest: NeoWs normaliza datos y no confunde valores ausentes con cero
+ok 8 - NeoWs normaliza datos y no confunde valores ausentes con cero
+  ---
+  duration_ms: 1.435486
+  type: 'test'
+  ...
+# Subtest: HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+ok 9 - HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+  ---
+  duration_ms: 1.319543
+  type: 'test'
+  ...
+# Subtest: cada fuente comunica errores y límites sin inventar contenido
+ok 10 - cada fuente comunica errores y límites sin inventar contenido
+  ---
+  duration_ms: 1.173647
+  type: 'test'
+  ...
+# Subtest: La búsqueda no devuelve Minecraft ni artículos ajenos incluso si la API los entrega
+ok 11 - La búsqueda no devuelve Minecraft ni artículos ajenos incluso si la API los entrega
+  ---
+  duration_ms: 0.869393
+  type: 'test'
+  ...
+# Subtest: Cada artículo consulta una ruta propia, solicita miniatura libre y valida temática
+ok 12 - Cada artículo consulta una ruta propia, solicita miniatura libre y valida temática
+  ---
+  duration_ms: 1.526712
+  type: 'test'
+  ...
+# Subtest: HEASARC admite VOTable TABLEDATA, entidades y celdas nulas
+ok 13 - HEASARC admite VOTable TABLEDATA, entidades y celdas nulas
+  ---
+  duration_ms: 2.779096
+  type: 'test'
+  ...
+# Subtest: Exoplaneta: resultados de ambas fuentes sin deepcat, incluso con categorias ausentes
+ok 14 - Exoplaneta: resultados de ambas fuentes sin deepcat, incluso con categorias ausentes
+  ---
+  duration_ms: 2.277569
+  type: 'test'
+  ...
+# Subtest: Exoplanetas: NASA sigue disponible si Wikipedia falla y viceversa
+ok 15 - Exoplanetas: NASA sigue disponible si Wikipedia falla y viceversa
+  ---
+  duration_ms: 1.086937
+  type: 'test'
+  ...
+# Subtest: Busqueda por nombre de exoplaneta conserva una consulta acotada y segura
+ok 16 - Busqueda por nombre de exoplaneta conserva una consulta acotada y segura
+  ---
+  duration_ms: 0.230503
+  type: 'test'
+  ...
+# Subtest: Clasificacion evita sentidos no astronomicos de palabras ambiguas
+ok 17 - Clasificacion evita sentidos no astronomicos de palabras ambiguas
+  ---
+  duration_ms: 0.099468
+  type: 'test'
+  ...
+# (node:16780) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16780) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp87_work/tests/spec/auth-session.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp87_work/package.json.
+# Subtest: missing session is anonymous without network
+ok 18 - missing session is anonymous without network
+  ---
+  duration_ms: 1.176091
+  type: 'test'
+  ...
+# Subtest: login and register use backend and persist only session metadata
+ok 19 - login and register use backend and persist only session metadata
+  ---
+  duration_ms: 43.73622
+  type: 'test'
+  ...
+# Subtest: stored token requires server validation and concurrent requests are shared
+ok 20 - stored token requires server validation and concurrent requests are shared
+  ---
+  duration_ms: 0.869694
+  type: 'test'
+  ...
+# Subtest: expired token is removed
+ok 21 - expired token is removed
+  ---
+  duration_ms: 0.92734
+  type: 'test'
+  ...
+# Subtest: network failure preserves the token but does not authenticate
+ok 22 - network failure preserves the token but does not authenticate
+  ---
+  duration_ms: 0.234739
+  type: 'test'
+  ...
+# Subtest: logout clears state and an old validation cannot restore it
+ok 23 - logout clears state and an old validation cannot restore it
+  ---
+  duration_ms: 0.868392
+  type: 'test'
+  ...
+# (node:16811) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16811) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp87_work/tests/spec/faro-menu.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp87_work/package.json.
+# Subtest: Faro entrance declares only the three navigation actions
+ok 24 - Faro entrance declares only the three navigation actions
+  ---
+  duration_ms: 1.029182
+  type: 'test'
+  ...
+# Subtest: controls toggle by click or Escape only in the intro
+ok 25 - controls toggle by click or Escape only in the intro
+  ---
+  duration_ms: 0.387567
+  type: 'test'
+  ...
+# Subtest: serialized iframe bridge mounts the same component
+ok 26 - serialized iframe bridge mounts the same component
+  ---
+  duration_ms: 1.535795
+  type: 'test'
+  ...
+# (node:16817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16817) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp87_work/tests/spec/login.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp87_work/package.json.
+# (node:16817) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cuenta original inicia por nombre y correo sin distinguir mayusculas
+ok 27 - cuenta original inicia por nombre y correo sin distinguir mayusculas
+  ---
+  duration_ms: 209.928622
+  type: 'test'
+  ...
+# Subtest: usuario nuevo entra por correo y nombre y tiene su propia partida
+ok 28 - usuario nuevo entra por correo y nombre y tiene su propia partida
+  ---
+  duration_ms: 128.196285
+  type: 'test'
+  ...
+# Subtest: reinicio de historia terminada mantiene cuenta, revision y aislamiento
+ok 29 - reinicio de historia terminada mantiene cuenta, revision y aislamiento
+  ---
+  duration_ms: 78.766613
+  type: 'test'
+  ...
+# (node:16833) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16833) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp87_work/tests/spec/navigation.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp87_work/package.json.
+# Subtest: rutas públicas y privadas, alias, consulta y artículo
+ok 30 - rutas públicas y privadas, alias, consulta y artículo
+  ---
+  duration_ms: 1.467594
+  type: 'test'
+  ...
+# Subtest: misiones sin salto de progreso y URL sincronizada con la misión activa
+ok 31 - misiones sin salto de progreso y URL sincronizada con la misión activa
+  ---
+  duration_ms: 0.343001
+  type: 'test'
+  ...
+# (node:16844) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:16844) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp87_work/tests/spec/pointer-lock.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp87_work/package.json.
+# Subtest: Continue waits for pointerlockchange and loss automatically pauses
+ok 32 - Continue waits for pointerlockchange and loss automatically pauses
+  ---
+  duration_ms: 1.650667
+  type: 'test'
+  ...
+# Subtest: Pointer rejection keeps pause open, allows a new request, and does not leak stale lock
+ok 33 - Pointer rejection keeps pause open, allows a new request, and does not leak stale lock
+  ---
+  duration_ms: 0.692892
+  type: 'test'
+  ...
+# Subtest: Touch input never requests desktop pointer lock
+ok 34 - Touch input never requests desktop pointer lock
+  ---
+  duration_ms: 0.353996
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1377.066922
+
+PRUEBAS DE NAVEGADOR Y MEDICIÓN DE AUDIO
+PASS Server serves /login
+PASS Server serves /registro
+PASS Server serves /inicio
+PASS Server serves /wikipedia
+PASS Server serves /wikipedia/articulo/618
+PASS Server serves /wikipedia/imagen-del-dia
+PASS Server serves /wikipedia/asteroides
+PASS Server serves /wikipedia/agujeros-negros
+PASS Server serves /juego
+PASS Server serves /juego/faro
+PASS Server serves /juego/nodo
+PASS Server serves /juego/infiltracion
+PASS Server serves /favicon.svg
+PASS Private database is not served
+PASS Protected article API rejects anonymous
+INITIAL_AUDIO {'activation': True, 'count': 1}
+PASS Native signal in login
+SIGNAL {"state": "running", "gain": 0.15203358232975006, "rms": 0.03802719641534123, "peak": 0.10279086977243423, "count": 1}
+PASS Login via email navigates to portal
+PASS Real token stored in browser
+PASS Same context remains audible in portal
+SIGNAL {"state": "running", "gain": 0.20965273678302765, "rms": 0.05615258183012166, "peak": 0.13533896207809448, "count": 1}
+PASS Same context remains audible in encyclopedia
+SIGNAL {"state": "running", "gain": 0.21863004565238953, "rms": 0.05997992050900292, "peak": 0.13680537045001984, "count": 1}
+PASS Search route retains ambience
+SIGNAL {"state": "running", "gain": 0.2253112941980362, "rms": 0.06210952890689046, "peak": 0.13473765552043915, "count": 1}
+PASS Article route retains ambience
+SIGNAL {"state": "running", "gain": 0.22860585153102875, "rms": 0.06408477603413432, "peak": 0.13476553559303284, "count": 1}
+PASS APOD route retains ambience
+SIGNAL {"state": "running", "gain": 0.2314763069152832, "rms": 0.06461746842435036, "peak": 0.14921307563781738, "count": 1}
+PASS Return to portal keeps ambience
+SIGNAL {"state": "running", "gain": 0.23244723677635193, "rms": 0.06459107735709058, "peak": 0.14921307563781738, "count": 1}
+PASS Menu audio suspended in game
+PASS Same context resumes on returning from game
+SIGNAL {"state": "running", "gain": 0.09910762310028076, "rms": 0.025381012071990252, "peak": 0.07052851468324661, "count": 1}
+PASS Logout returns to audible login
+SIGNAL {"state": "running", "gain": 0.13586856424808502, "rms": 0.03745750100570166, "peak": 0.10327295958995819, "count": 1}
+PASS No browser exceptions
+CHECKS 28 ERRORS []

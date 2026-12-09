@@ -67,4 +67,4 @@ const server = http.createServer(async(req,res)=>{
   headers['Content-Length']=stat.size?end-start+1:0;res.writeHead(status,headers);if(req.method==='HEAD'||!stat.size)return res.end();const stream=fs.createReadStream(file,{start,end});stream.on('error',()=>res.destroy());stream.pipe(res);
 });
 server.on('error',e=>{console.error(e.code==='EADDRINUSE'?'El puerto ya esta ocupado. Cierra el servidor anterior o usa --port 4201.':e.message);process.exitCode=1;});
-db.init().then(()=>server.listen(port,lan?'0.0.0.0':'127.0.0.1',()=>{console.log(`NSP 8.5 | http://localhost:${port}/`);console.log('Login, registro y guardado SQLite activos. Ctrl+C detiene el servidor sin borrar partidas.');})).catch(e=>{console.error('No se pudo abrir la base de datos:',e.message);process.exitCode=1;});
+db.init().then(()=>server.listen(port,lan?'0.0.0.0':'127.0.0.1',()=>{console.log(`NSP 8.9 | http://localhost:${port}/`);console.log('Login, registro y guardado SQLite activos. Ctrl+C detiene el servidor sin borrar partidas.');})).catch(e=>{console.error('No se pudo abrir la base de datos:',e.message);process.exitCode=1;});

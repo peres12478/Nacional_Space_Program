@@ -4,8 +4,8 @@ const page=()=>import('./routed-page.component').then(m=>m.RoutedPageComponent);
 const branch=()=>import('./routed-page.component').then(m=>m.GameBranchComponent);
 export const routes:Routes=[
  {path:'',pathMatch:'full',canActivate:[startGuard],loadComponent:page},
- {path:'login',loadComponent:page,title:'Event Horizon | Acceso'},
- {path:'registro',loadComponent:page,title:'Event Horizon | Registro'},
+ {path:'login',loadComponent:page,title:'National Space Program | Acceso'},
+ {path:'registro',loadComponent:page,title:'National Space Program | Registro'},
  {path:'panel',redirectTo:'inicio',pathMatch:'full'},
  {path:'enciclopedia',redirectTo:'wikipedia',pathMatch:'full'},
  {path:'inicio',canActivate:[authGuard],loadComponent:page,title:'National Space Program'},
