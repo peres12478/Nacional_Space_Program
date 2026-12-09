@@ -1,11 +1,11 @@
 'use strict';
-// Authentication tokens expire on server restart; SQLite users and progress persist.
+// Authentication sessions and progress persist in SQLite; only token hashes are stored.
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { randomUUID, randomBytes } = require('node:crypto');
+const { randomUUID } = require('node:crypto');
 const db=require('./database.cjs');
-const {searchAstronomy,pictureOfDay,nearEarthObjects,highEnergySources}=require('./astronomy.cjs');
+const {searchAstronomy,astronomyArticle,pictureOfDay,nearEarthObjects,highEnergySources}=require('./astronomy.cjs');
 const args = process.argv.slice(2);
 const angular = args.includes('--angular');
 const lan = args.includes('--lan');
@@ -20,10 +20,10 @@ const injection = `<script>window.__NSP_SERVER_SESSION=${JSON.stringify(session)
 const html = Buffer.from(fs.readFileSync(index, 'utf8').replace(/<head>/i, '<head>' + injection));
 const mime = {'.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.html':'text/html; charset=utf-8','.mp4':'video/mp4','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.ico':'image/x-icon','.map':'application/json'};
 const noCache = {'Cache-Control':'no-store, max-age=0','X-Content-Type-Options':'nosniff'};
-const authSessions=new Map(),attempts=new Map();
+const attempts=new Map();
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8',...noCache});res.end(JSON.stringify(data));}
 async function readJson(req){if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw Object.assign(Error('JSON requerido'),{status:400});let body='';for await(const chunk of req){body+=chunk.toString();if(Buffer.byteLength(body)>32768)throw Object.assign(Error('Solicitud demasiado grande'),{status:413});}try{return JSON.parse(body);}catch{throw Object.assign(Error('JSON inválido.'),{status:400});}}
-function issue(user){for(const [token,r] of authSessions)if(r.id===user.id)authSessions.delete(token);const r={...user,loggedAt:new Date().toISOString(),token:randomBytes(32).toString('hex')};authSessions.set(r.token,r);return r;}
+
 function withProgress(r){return {...r,progress:db.getProgress(r.id)};}
 function allowAttempt(req){const ip=req.socket.remoteAddress||'local',now=Date.now();for(const [k,v] of attempts)if(now-v.at>60000)attempts.delete(k);let a=attempts.get(ip);if(!a){a={at:now,count:0};attempts.set(ip,a);}return ++a.count<=30;}
 const server = http.createServer(async(req,res)=>{
@@ -37,24 +37,26 @@ const server = http.createServer(async(req,res)=>{
         if(!allowAttempt(req))return json(res,429,{message:'Demasiados intentos. Espera un minuto.'});
         const c=await readJson(req),user=pathname==='/api/register'?await db.register(c):await db.authenticate(c);
         if(!user)return json(res,401,{message:'Usuario o contraseña incorrectos.'});
-        return json(res,pathname==='/api/register'?201:200,withProgress(issue(user)));
+        return json(res,pathname==='/api/register'?201:200,withProgress(db.issueSession(user)));
       }
-      const r=authSessions.get(token);if(!r)return json(res,401,{message:'Sesión inválida o expirada.'});
+      const r=db.getSession(token);if(!r)return json(res,401,{message:'Sesión inválida o expirada.'});
       if(req.method==='GET'&&pathname==='/api/astronomy/search'){const q=new URL(req.url,'http://localhost').searchParams.get('q');return json(res,200,await searchAstronomy(q));}
+      if(req.method==='GET'&&pathname==='/api/astronomy/article')return json(res,200,await astronomyArticle(new URL(req.url,'http://localhost').searchParams.get('id')));
       if(req.method==='GET'&&pathname==='/api/astronomy/apod')return json(res,200,await pictureOfDay());
       if(req.method==='GET'&&pathname==='/api/astronomy/asteroids')return json(res,200,await nearEarthObjects());
       if(req.method==='GET'&&pathname==='/api/astronomy/black-holes')return json(res,200,await highEnergySources());
       if(req.method==='GET'&&pathname==='/api/session')return json(res,200,withProgress(r));
-      if(req.method==='POST'&&pathname==='/api/logout'){authSessions.delete(token);return json(res,200,{ok:true});}
+      if(req.method==='POST'&&pathname==='/api/logout'){db.revokeSession(token);return json(res,200,{ok:true});}
       if(req.method==='GET'&&pathname==='/api/progress')return json(res,200,db.getProgress(r.id));
-      if(req.method==='POST'&&pathname==='/api/progress/restart'){const c=await readJson(req);if(authSessions.get(token)!==r)return json(res,401,{message:'Sesión expirada.'});const result=db.restartProgress(r.id,c?.revision);return result?json(res,200,result):json(res,409,{message:'La partida cambió o todavía no se ha completado. Vuelve al inicio y recarga tu progreso.'});}
-      if(req.method==='PUT'&&pathname==='/api/progress'){const c=await readJson(req);if(authSessions.get(token)!==r)return json(res,401,{message:'Sesión expirada.'});const result=db.saveProgress(r.id,c?.revision,c?.snapshot);return result?json(res,200,result):json(res,409,{message:'La partida cambió en otra pestaña. Recarga para recuperar el último guardado.'});}
+      if(req.method==='POST'&&pathname==='/api/progress/restart'){const c=await readJson(req);if(db.getSession(token)?.id!==r.id)return json(res,401,{message:'Sesión expirada.'});const result=db.restartProgress(r.id,c?.revision);return result?json(res,200,result):json(res,409,{message:'La partida cambió o todavía no se ha completado. Vuelve al inicio y recarga tu progreso.'});}
+      if(req.method==='PUT'&&pathname==='/api/progress'){const c=await readJson(req);if(db.getSession(token)?.id!==r.id)return json(res,401,{message:'Sesión expirada.'});const result=db.saveProgress(r.id,c?.revision,c?.snapshot);return result?json(res,200,result):json(res,409,{message:'La partida cambió en otra pestaña. Recarga para recuperar el último guardado.'});}
       return json(res,404,{message:'Ruta no encontrada.'});
     }catch(e){if(!e.status)console.error(e);return json(res,e.status||500,{message:e.status?e.message:'Error interno del servidor.'});}
   }
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{'Allow':'GET, HEAD',...noCache});return res.end();}
   if(pathname==='/__nsp_session'){const data=Buffer.from(JSON.stringify({session}));res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Content-Length':data.length,...noCache});return res.end(req.method==='HEAD'?undefined:data);}
-  if(pathname==='/'||pathname==='/index.html'||(!angular&&pathname==='/DEMO_SIN_INSTALAR.html')){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':html.length,...noCache});return res.end(req.method==='HEAD'?undefined:html);}
+  if(pathname==='/'||pathname==='/index.html'||/^\/(?:login|registro|inicio|panel|enciclopedia|wikipedia(?:\/(?:imagen-del-dia|asteroides|agujeros-negros|articulo\/[1-9]\d{0,11}))?|juego(?:\/(?:faro|nodo|infiltracion))?)\/?$/.test(pathname)||(!angular&&pathname==='/DEMO_SIN_INSTALAR.html')){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':html.length,...noCache});return res.end(req.method==='HEAD'?undefined:html);}
+  if(pathname==='/favicon.svg'){const icon=fs.readFileSync(path.join(__dirname,'src','favicon.svg'));res.writeHead(200,{'Content-Type':'image/svg+xml','Content-Length':icon.length,...noCache});return res.end(req.method==='HEAD'?undefined:icon);}
   // Standalone is self-contained. Angular mode serves only its built assets, never project source files.
   if(!angular||pathname.includes('\\')||pathname.includes('\0')){res.writeHead(404,noCache);return res.end();}
   const file=path.resolve(root,'.'+pathname);if(!file.startsWith(path.resolve(root)+path.sep)){res.writeHead(404,noCache);return res.end();}
@@ -65,4 +67,4 @@ const server = http.createServer(async(req,res)=>{
   headers['Content-Length']=stat.size?end-start+1:0;res.writeHead(status,headers);if(req.method==='HEAD'||!stat.size)return res.end();const stream=fs.createReadStream(file,{start,end});stream.on('error',()=>res.destroy());stream.pipe(res);
 });
 server.on('error',e=>{console.error(e.code==='EADDRINUSE'?'El puerto ya esta ocupado. Cierra el servidor anterior o usa --port 4201.':e.message);process.exitCode=1;});
-db.init().then(()=>server.listen(port,lan?'0.0.0.0':'127.0.0.1',()=>{console.log(`NSP 8.3 | http://localhost:${port}/`);console.log('Login, registro y guardado SQLite activos. Ctrl+C detiene el servidor sin borrar partidas.');})).catch(e=>{console.error('No se pudo abrir la base de datos:',e.message);process.exitCode=1;});
+db.init().then(()=>server.listen(port,lan?'0.0.0.0':'127.0.0.1',()=>{console.log(`NSP 8.9 | http://localhost:${port}/`);console.log('Login, registro y guardado SQLite activos. Ctrl+C detiene el servidor sin borrar partidas.');})).catch(e=>{console.error('No se pudo abrir la base de datos:',e.message);process.exitCode=1;});

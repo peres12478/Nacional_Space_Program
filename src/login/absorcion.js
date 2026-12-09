@@ -1,7 +1,7 @@
 // Cada selector corresponde a una pieza visual independiente. Nunca se anima
 // simultaneamente un padre y su hijo: asi no se duplican las transformaciones.
 const PIEZAS = [
-    '.brand-icon', '.brand > span', '.header-user > *', '.panel-nav > *',
+    '.brand-icon', '.brand > .nsp-launch-button', '.brand > .nsp-tesseract-link', '.brand > span', '.header-user > *', '.panel-nav > *',
     '.intro-copy > *', '.intro-footer > *', '.content-inner > :not(app-formulario-login)',
     'app-formulario-login form > *', '.content > footer', '.panel-footer > *',
     '.page-heading > *', '.mission-copy > *', '.metric-card', '.section-heading > *',

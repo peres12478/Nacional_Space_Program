@@ -1,0 +1,512 @@
+NATIONAL SPACE PROGRAM 8.9 - REVISION FINAL
+
+Resultado: 182 comprobaciones aprobadas en cuatro suites (pueden compartir casos).
+- Node/TypeScript: 41/41.
+- Piano, navegacion y secretos: 54/54.
+- Audio nativo y acceso a escenarios: 23/23.
+- Rutas, persistencia y pausas: 64/64.
+
+Se completo la prueba pendiente del audio de NODO e Infiltracion.
+Los cuatro escenarios emitieron muestras no nulas mediante Web Audio real en Chromium.
+Se confirmo una ganancia de salida de 1.5 (+3.52 dB) y picos inferiores a 1
+ en las muestras verificadas; el nivel varia con la escena y sus efectos.
+No se detectaron excepciones de JavaScript en las suites de navegador.
+El HTML regenerado es identico al entregado y las sumas SHA-256 de los tres
+minijuegos coinciden con el manifiesto MODULES_SHA256.json.
+No se altero la jugabilidad ni la mezcla de audio de la version 8.9.
+
+Alcance y limites:
+- Chromium headless, renderizador alternativo Canvas; no GPU ni altavoces fisicos.
+- Navegacion y almacenamiento mediante un puente de prueba; SQLite y Web Audio reales.
+- Las consultas astronomicas se probaron con respuestas simuladas, no con Internet en vivo.
+- No se compilo Angular ni se ejecuto su suite Jasmine/Karma (dependencias no instaladas).
+- Las pruebas automatizadas usan estados de partida preparados; no equivalen a completar
+  manualmente toda la historia ni a escuchar todos los efectos en cada situacion.
+- El paquete no contiene bases de datos de prueba ni cuentas nuevas.
+
+Ejecucion recomendada para esta entrega: INICIAR_NSP.bat (Node.js >=22.13).
+Conservar la carpeta data existente al actualizar.
+
+MEDICIONES DE AUDIO (muestras, no medicion acustica de altavoces)
+SIGNAL Main world [{"state": "running", "gain": 1.5, "rms": 0.05694343248984227, "peak": 0.13848567008972168, "curve": 4097}]
+SIGNAL faro [{"state": "running", "gain": 1.5, "rms": 0.08917001365738049, "peak": 0.2211734652519226, "curve": 4097}]
+SIGNAL nodo [{"state": "running", "gain": 1.5, "rms": 0.0011271867324676302, "peak": 0.004252910614013672, "curve": 4097}]
+SIGNAL infiltracion [{"state": "running", "gain": 1.5, "rms": 0.004165115415889987, "peak": 0.021637439727783203, "curve": 4097}]
+
+=== UNIT ===
+> nsp-hub-angular@8.9.0 test
+> node --experimental-strip-types --test tests/spec/*.spec.ts
+
+TAP version 13
+# (node:20293) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20293) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/ambient-audio.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# Subtest: No activation: mount does not request playback; user activation starts one graph
+ok 1 - No activation: mount does not request playback; user activation starts one graph
+  ---
+  duration_ms: 448.062257
+  type: 'test'
+  ...
+# Subtest: Menu handoff reuses graph and no duplicate contexts; exit suspends and reentry resumes
+ok 2 - Menu handoff reuses graph and no duplicate contexts; exit suspends and reentry resumes
+  ---
+  duration_ms: 563.34925
+  type: 'test'
+  ...
+# Subtest: Hidden tab suspends and visible tab resumes only while a menu owns the audio
+ok 3 - Hidden tab suspends and visible tab resumes only while a menu owns the audio
+  ---
+  duration_ms: 285.483611
+  type: 'test'
+  ...
+# (node:20294) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20294) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/astronomy.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# Subtest: consulta real por Fetch: URL, parametros, orden y resultados normalizados
+ok 4 - consulta real por Fetch: URL, parametros, orden y resultados normalizados
+  ---
+  duration_ms: 13.238603
+  type: 'test'
+  ...
+# Subtest: consulta vacia, excesiva o sin conexion
+ok 5 - consulta vacia, excesiva o sin conexion
+  ---
+  duration_ms: 1.473785
+  type: 'test'
+  ...
+# Subtest: sin resultados no inventa articulos
+ok 6 - sin resultados no inventa articulos
+  ---
+  duration_ms: 1.724578
+  type: 'test'
+  ...
+# Subtest: APOD usa nuevo endpoint, créditos y URL de imagen
+ok 7 - APOD usa nuevo endpoint, créditos y URL de imagen
+  ---
+  duration_ms: 3.183761
+  type: 'test'
+  ...
+# Subtest: NeoWs normaliza datos y no confunde valores ausentes con cero
+ok 8 - NeoWs normaliza datos y no confunde valores ausentes con cero
+  ---
+  duration_ms: 1.064204
+  type: 'test'
+  ...
+# Subtest: HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+ok 9 - HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+  ---
+  duration_ms: 0.924377
+  type: 'test'
+  ...
+# Subtest: cada fuente comunica errores y límites sin inventar contenido
+ok 10 - cada fuente comunica errores y límites sin inventar contenido
+  ---
+  duration_ms: 3.791636
+  type: 'test'
+  ...
+# Subtest: La búsqueda no devuelve Minecraft ni artículos ajenos incluso si la API los entrega
+ok 11 - La búsqueda no devuelve Minecraft ni artículos ajenos incluso si la API los entrega
+  ---
+  duration_ms: 0.835143
+  type: 'test'
+  ...
+# Subtest: Cada artículo consulta una ruta propia, solicita miniatura libre y valida temática
+ok 12 - Cada artículo consulta una ruta propia, solicita miniatura libre y valida temática
+  ---
+  duration_ms: 1.476479
+  type: 'test'
+  ...
+# Subtest: HEASARC admite VOTable TABLEDATA, entidades y celdas nulas
+ok 13 - HEASARC admite VOTable TABLEDATA, entidades y celdas nulas
+  ---
+  duration_ms: 2.667182
+  type: 'test'
+  ...
+# Subtest: Exoplaneta: resultados de ambas fuentes sin deepcat, incluso con categorias ausentes
+ok 14 - Exoplaneta: resultados de ambas fuentes sin deepcat, incluso con categorias ausentes
+  ---
+  duration_ms: 1.207017
+  type: 'test'
+  ...
+# Subtest: Exoplanetas: NASA sigue disponible si Wikipedia falla y viceversa
+ok 15 - Exoplanetas: NASA sigue disponible si Wikipedia falla y viceversa
+  ---
+  duration_ms: 1.052026
+  type: 'test'
+  ...
+# Subtest: Busqueda por nombre de exoplaneta conserva una consulta acotada y segura
+ok 16 - Busqueda por nombre de exoplaneta conserva una consulta acotada y segura
+  ---
+  duration_ms: 0.206908
+  type: 'test'
+  ...
+# Subtest: Clasificacion evita sentidos no astronomicos de palabras ambiguas
+ok 17 - Clasificacion evita sentidos no astronomicos de palabras ambiguas
+  ---
+  duration_ms: 0.130975
+  type: 'test'
+  ...
+# (node:20295) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20295) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/auth-session.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# Subtest: missing session is anonymous without network
+ok 18 - missing session is anonymous without network
+  ---
+  duration_ms: 1.151835
+  type: 'test'
+  ...
+# Subtest: login and register use backend and persist only session metadata
+ok 19 - login and register use backend and persist only session metadata
+  ---
+  duration_ms: 26.197569
+  type: 'test'
+  ...
+# Subtest: stored token requires server validation and concurrent requests are shared
+ok 20 - stored token requires server validation and concurrent requests are shared
+  ---
+  duration_ms: 0.594435
+  type: 'test'
+  ...
+# Subtest: expired token is removed
+ok 21 - expired token is removed
+  ---
+  duration_ms: 0.883816
+  type: 'test'
+  ...
+# Subtest: network failure preserves the token but does not authenticate
+ok 22 - network failure preserves the token but does not authenticate
+  ---
+  duration_ms: 0.266517
+  type: 'test'
+  ...
+# Subtest: logout clears state and an old validation cannot restore it
+ok 23 - logout clears state and an old validation cannot restore it
+  ---
+  duration_ms: 0.861152
+  type: 'test'
+  ...
+# (node:20326) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20326) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/faro-menu.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# Subtest: Faro entrance declares only the three navigation actions
+ok 24 - Faro entrance declares only the three navigation actions
+  ---
+  duration_ms: 0.728735
+  type: 'test'
+  ...
+# Subtest: controls toggle by click or Escape only in the intro
+ok 25 - controls toggle by click or Escape only in the intro
+  ---
+  duration_ms: 0.250422
+  type: 'test'
+  ...
+# Subtest: serialized iframe bridge mounts the same component
+ok 26 - serialized iframe bridge mounts the same component
+  ---
+  duration_ms: 1.386986
+  type: 'test'
+  ...
+# (node:20332) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20332) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/game-audio.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# Subtest: One common output stage raises the entire mix by 50 percent
+ok 27 - One common output stage raises the entire mix by 50 percent
+  ---
+  duration_ms: 4.154707
+  type: 'test'
+  ...
+# Subtest: Peak protection remains linear at moderate amplitudes and never reaches clipping
+ok 28 - Peak protection remains linear at moderate amplitudes and never reaches clipping
+  ---
+  duration_ms: 1.580924
+  type: 'test'
+  ...
+# Subtest: Every mission connects its existing master to the shared output
+ok 29 - Every mission connects its existing master to the shared output
+  ---
+  duration_ms: 2.69263
+  type: 'test'
+  ...
+# (node:20348) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20348) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/login.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# (node:20348) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cuenta original inicia por nombre y correo sin distinguir mayusculas
+ok 30 - cuenta original inicia por nombre y correo sin distinguir mayusculas
+  ---
+  duration_ms: 218.529251
+  type: 'test'
+  ...
+# Subtest: usuario nuevo entra por correo y nombre y tiene su propia partida
+ok 31 - usuario nuevo entra por correo y nombre y tiene su propia partida
+  ---
+  duration_ms: 159.593473
+  type: 'test'
+  ...
+# Subtest: reinicio de historia terminada mantiene cuenta, revision y aislamiento
+ok 32 - reinicio de historia terminada mantiene cuenta, revision y aislamiento
+  ---
+  duration_ms: 85.373475
+  type: 'test'
+  ...
+# (node:20355) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20355) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/menu-piano.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# Subtest: Original piano score has distinct keystrokes and rests
+ok 33 - Original piano score has distinct keystrokes and rests
+  ---
+  duration_ms: 3.0749
+  type: 'test'
+  ...
+# Subtest: Stereo piano waveform is bounded, finite, and loop edges are silent
+ok 34 - Stereo piano waveform is bounded, finite, and loop edges are silent
+  ---
+  duration_ms: 20.703528
+  type: 'test'
+  ...
+# (node:20370) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20370) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/navigation.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# Subtest: rutas públicas y privadas, alias, consulta y artículo
+ok 35 - rutas públicas y privadas, alias, consulta y artículo
+  ---
+  duration_ms: 1.2356
+  type: 'test'
+  ...
+# Subtest: misiones sin salto de progreso y URL sincronizada con la misión activa
+ok 36 - misiones sin salto de progreso y URL sincronizada con la misión activa
+  ---
+  duration_ms: 0.34948
+  type: 'test'
+  ...
+# (node:20381) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20381) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/pointer-lock.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# Subtest: Continue waits for pointerlockchange and loss automatically pauses
+ok 37 - Continue waits for pointerlockchange and loss automatically pauses
+  ---
+  duration_ms: 1.018106
+  type: 'test'
+  ...
+# Subtest: Pointer rejection keeps pause open, allows a new request, and does not leak stale lock
+ok 38 - Pointer rejection keeps pause open, allows a new request, and does not leak stale lock
+  ---
+  duration_ms: 0.474206
+  type: 'test'
+  ...
+# Subtest: Touch input never requests desktop pointer lock
+ok 39 - Touch input never requests desktop pointer lock
+  ---
+  duration_ms: 0.351894
+  type: 'test'
+  ...
+# (node:20392) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:20392) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp_final_work/tests/spec/rocket-launch.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp_final_work/package.json.
+# Subtest: Launch begins at the actual emblem center, not the window corner
+ok 40 - Launch begins at the actual emblem center, not the window corner
+  ---
+  duration_ms: 1.023324
+  type: 'test'
+  ...
+# Subtest: Launch clears the viewport on desktop and mobile
+ok 41 - Launch clears the viewport on desktop and mobile
+  ---
+  duration_ms: 0.360707
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1430.176592
+
+=== MENU ===
+PASS Server serves /login
+PASS Server serves /registro
+PASS Server serves /inicio
+PASS Server serves /wikipedia
+PASS Server serves /wikipedia/articulo/618
+PASS Server serves /wikipedia/imagen-del-dia
+PASS Server serves /wikipedia/asteroides
+PASS Server serves /wikipedia/agujeros-negros
+PASS Server serves /juego
+PASS Server serves /juego/faro
+PASS Server serves /juego/nodo
+PASS Server serves /juego/infiltracion
+PASS Server serves /favicon.svg
+PASS Private database is not served
+PASS Protected article API rejects anonymous
+INITIAL_AUDIO {'activation': True, 'count': 1}
+PASS Native signal in login
+SIGNAL {"state": "running", "gain": 0.34867966175079346, "rms": 0.09224260751943172, "peak": 0.16764014959335327, "count": 1}
+PASS Login branding is National Space Program
+PASS Unnecessary intro footer removed
+PASS Original tesseract link retained
+PASS Login emblem
+PASS Login overlay does not intercept input
+PASS Login repeated clicks do not duplicate launch
+PASS Login launch ends on same route
+PASS Login shares one audio graph
+PASS Login via email navigates to portal
+PASS Real token stored in browser
+PASS Same context remains audible in portal
+SIGNAL {"state": "running", "gain": 0.3799999952316284, "rms": 0.06943303609304163, "peak": 0.16986368596553802, "count": 1}
+PASS Portal emblem
+PASS Portal overlay does not intercept input
+PASS Portal repeated clicks do not duplicate launch
+PASS Portal launch ends on same route
+PASS Portal shares one audio graph
+PASS Portal branding
+PASS Same context remains audible in encyclopedia
+SIGNAL {"state": "running", "gain": 0.3799999952316284, "rms": 0.031932903066421464, "peak": 0.06761068850755692, "count": 1}
+PASS Encyclopedia emblem
+PASS Encyclopedia overlay does not intercept input
+PASS Encyclopedia repeated clicks do not duplicate launch
+PASS Encyclopedia launch ends on same route
+PASS Encyclopedia shares one audio graph
+PASS Navigation cancels launch overlay
+PASS Search route retains ambience
+SIGNAL {"state": "running", "gain": 0.3799999952316284, "rms": 0.014420218818243907, "peak": 0.0461762472987175, "count": 1}
+PASS Reduced motion emblem
+PASS Reduced motion overlay does not intercept input
+PASS Reduced motion repeated clicks do not duplicate launch
+PASS Reduced motion launch ends on same route
+PASS Reduced motion shares one audio graph
+PASS Article route retains ambience
+SIGNAL {"state": "running", "gain": 0.3799999952316284, "rms": 0.12170406966114257, "peak": 0.28353381156921387, "count": 1}
+PASS APOD route retains ambience
+SIGNAL {"state": "running", "gain": 0.3799999952316284, "rms": 0.12134165391039255, "peak": 0.3023386597633362, "count": 1}
+PASS Return to portal keeps ambience
+SIGNAL {"state": "running", "gain": 0.3799999952316284, "rms": 0.11507866429457606, "peak": 0.29330360889434814, "count": 1}
+PASS No rocket overlay or launcher in game
+PASS Menu audio suspended in game
+PASS Same context resumes on returning from game
+SIGNAL {"state": "running", "gain": 0.1480986475944519, "rms": 0.014009281462540877, "peak": 0.051040466874837875, "count": 1}
+PASS Logout returns to audible login
+SIGNAL {"state": "running", "gain": 0.26444876194000244, "rms": 0.03231448890568612, "peak": 0.08448542654514313, "count": 1}
+PASS No browser exceptions
+CHECKS 54 ERRORS []
+
+=== GAME ===
+PASS Server serves /login
+PASS Server serves /registro
+PASS Server serves /inicio
+PASS Server serves /wikipedia
+PASS Server serves /wikipedia/articulo/618
+PASS Server serves /wikipedia/imagen-del-dia
+PASS Server serves /wikipedia/asteroides
+PASS Server serves /wikipedia/agujeros-negros
+PASS Server serves /juego
+PASS Server serves /juego/faro
+PASS Server serves /juego/nodo
+PASS Server serves /juego/infiltracion
+PASS Server serves /favicon.svg
+PASS Private database is not served
+PASS Protected article API rejects anonymous
+SIGNAL Main world [{"state": "running", "gain": 1.5, "rms": 0.05694343248984227, "peak": 0.13848567008972168, "curve": 4097}]
+PASS Main world actual native output
+PASS faro snapshot accepted
+SIGNAL faro [{"state": "running", "gain": 1.5, "rms": 0.08917001365738049, "peak": 0.2211734652519226, "curve": 4097}]
+PASS faro actual native output
+PASS nodo snapshot accepted
+SIGNAL nodo [{"state": "running", "gain": 1.5, "rms": 0.0011271867324676302, "peak": 0.004252910614013672, "curve": 4097}]
+PASS nodo actual native output
+PASS infiltracion snapshot accepted
+SIGNAL infiltracion [{"state": "running", "gain": 1.5, "rms": 0.004165115415889987, "peak": 0.021637439727783203, "curve": 4097}]
+PASS infiltracion actual native output
+PASS No uncaught browser exceptions
+CHECKS 23 ERRORS []
+
+=== ROUTES ===
+PASS Server serves /login
+PASS Server serves /registro
+PASS Server serves /inicio
+PASS Server serves /wikipedia
+PASS Server serves /wikipedia/articulo/618
+PASS Server serves /wikipedia/imagen-del-dia
+PASS Server serves /wikipedia/asteroides
+PASS Server serves /wikipedia/agujeros-negros
+PASS Server serves /juego
+PASS Server serves /juego/faro
+PASS Server serves /juego/nodo
+PASS Server serves /juego/infiltracion
+PASS Server serves /favicon.svg
+PASS Private database is not served
+PASS Protected article API rejects anonymous
+PASS Anonymous direct private route returns to login
+PASS Login via email navigates to portal
+PASS Real token stored in browser
+PORTAL_DIM [['HTML', 1280, 1280, 800, 800, {'x': 0, 'y': 0, 'width': 1280, 'height': 800, 'top': 0, 'right': 1280, 'bottom': 800, 'left': 0}], ['BODY', 1280, 1280, 800, 800, {'x': 0, 'y': 0, 'width': 1280, 'height': 800, 'top': 0, 'right': 1280, 'bottom': 800, 'left': 0}], ['MAIN', 1280, 1280, 800, 800, {'x': 0, 'y': 0, 'width': 1280, 'height': 800, 'top': 0, 'right': 1280, 'bottom': 800, 'left': 0}], ['portal-screen', 1280, 1280, 800, 800, {'x': 0, 'y': 0, 'width': 1280, 'height': 800, 'top': 0, 'right': 1280, 'bottom': 800, 'left': 0}], ['portal-stars', 1280, 1280, 800, 800, {'x': 0, 'y': 0, 'width': 1280, 'height': 800, 'top': 0, 'right': 1280, 'bottom': 800, 'left': 0}], ['portal-orbit', 558, 558, 558, 558, {'x': 681.609375, 'y': 136.8000030517578, 'width': 560, 'height': 414.4000244140625, 'top': 136.8000030517578, 'right': 1241.609375, 'bottom': 551.2000274658203, 'left': 681.609375}], ['portal-header', 1280, 1280, 116, 116, {'x': 0, 'y': 0, 'width': 1280, 'height': 115.78125, 'top': 0, 'right': 1280, 'bottom': 115.78125, 'left': 0}], ['portal-main', 670, 670, 408, 408, {'x': 305, 'y': 253.890625, 'width': 670, 'height': 408, 'top': 253.890625, 'right': 975, 'bottom': 661.890625, 'left': 305}]]
+PASS Portal no horizontal or vertical overflow
+PASS Explicit login remains accessible while signed in
+PASS Automatic OS light theme
+PASS Dark theme selection
+PASS Unrelated search empty
+PASS Exoplaneta shows encyclopedia and NASA catalogue links
+PASS Search results are compact internal links
+PASS Search URL stores term
+PASS Article uses own route and persisted dark theme
+PASS Left-aligned article image below first paragraph
+PASS Article survives full reload
+PASS APOD photo precedes explanation
+PASS APOD initially clamped
+PASS APOD expand
+PASS APOD collapse
+PASS HEASARC view loads
+PASS Asteroids view loads
+PASS Mobile has no horizontal overflow
+PASS Session survives actual server restart without login
+PASS Cannot skip locked mission with direct URL
+PASS Game returns to portal and unloads
+PASS Main world starts with native mouse lock
+PASS Main Escape opens pause 0
+PASS Main pause freezes time 0
+PASS Main Continue restores native lock 0
+PASS Main Escape opens pause 1
+PASS Main pause freezes time 1
+PASS Main Continue restores native lock 1
+PASS Main rejected mouse lock keeps pause visible
+PASS Main recovers after rejection
+PASS Prepare valid saved Faro checkpoint
+PASS Direct Faro route restores correct saved mission
+PASS Faro starts with native mouse lock
+PASS Faro Escape opens pause 0
+PASS Faro Continue restores native lock 0
+PASS Faro Escape opens pause 1
+PASS Faro Continue restores native lock 1
+PASS Faro rejected capture does not trigger mission error
+PASS Faro recovers after rejection
+PASS Faro returns to portal
+PASS Faro progress retained
+PASS Faro victory heading and subtitle centered
+AFTER_VICTORY {'mode': 'play', 'locked': True, 'pauseHidden': True, 'button': {'x': 0, 'y': 0, 'width': 0, 'height': 0, 'top': 0, 'right': 0, 'bottom': 0, 'left': 0}}
+PASS Victory returns to map either paused or with mouse captured
+PASS After Faro victory native lock on boat
+PASS Logout revokes persisted token
+PASS Browser exception-free
+CHECKS 64 ERRORS []

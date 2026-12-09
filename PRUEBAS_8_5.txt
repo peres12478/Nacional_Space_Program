@@ -1,0 +1,237 @@
+NSP 8.5 - RESULTADOS DE PRUEBAS
+
+24 pruebas unitarias y 44 comprobaciones de integracion aprobadas.
+Las pruebas de navegador simulan URL/History API/localStorage y respuestas astronomicas; el backend y SQLite son reales, incluyendo reinicio de servidor. Angular no se compilo. Las APIs externas no se verificaron en directo. No se repitieron las suites completas anteriores.
+
+--- UNITARIAS ---
+
+> nsp-hub-angular@8.5.0 test
+> node --experimental-strip-types --test tests/spec/*.spec.ts
+
+TAP version 13
+# (node:11321) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11321) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp85_work/tests/spec/astronomy.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp85_work/package.json.
+# Subtest: consulta real por Fetch: URL, parametros, orden y resultados normalizados
+ok 1 - consulta real por Fetch: URL, parametros, orden y resultados normalizados
+  ---
+  duration_ms: 3.726225
+  type: 'test'
+  ...
+# Subtest: consulta vacia, excesiva o sin conexion
+ok 2 - consulta vacia, excesiva o sin conexion
+  ---
+  duration_ms: 1.376669
+  type: 'test'
+  ...
+# Subtest: sin resultados no inventa articulos
+ok 3 - sin resultados no inventa articulos
+  ---
+  duration_ms: 0.818879
+  type: 'test'
+  ...
+# Subtest: APOD usa nuevo endpoint, créditos y URL de imagen
+ok 4 - APOD usa nuevo endpoint, créditos y URL de imagen
+  ---
+  duration_ms: 0.68567
+  type: 'test'
+  ...
+# Subtest: NeoWs normaliza datos y no confunde valores ausentes con cero
+ok 5 - NeoWs normaliza datos y no confunde valores ausentes con cero
+  ---
+  duration_ms: 16.637698
+  type: 'test'
+  ...
+# Subtest: HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+ok 6 - HEASARC TAP consulta catálogo y analiza CSV sin interpretar HTML
+  ---
+  duration_ms: 1.375827
+  type: 'test'
+  ...
+# Subtest: cada fuente comunica errores y límites sin inventar contenido
+ok 7 - cada fuente comunica errores y límites sin inventar contenido
+  ---
+  duration_ms: 1.277742
+  type: 'test'
+  ...
+# Subtest: La búsqueda no devuelve Minecraft ni artículos ajenos incluso si la API los entrega
+ok 8 - La búsqueda no devuelve Minecraft ni artículos ajenos incluso si la API los entrega
+  ---
+  duration_ms: 0.471262
+  type: 'test'
+  ...
+# Subtest: Cada artículo consulta una ruta propia, solicita miniatura libre y valida temática
+ok 9 - Cada artículo consulta una ruta propia, solicita miniatura libre y valida temática
+  ---
+  duration_ms: 0.971826
+  type: 'test'
+  ...
+# Subtest: HEASARC admite VOTable TABLEDATA, entidades y celdas nulas
+ok 10 - HEASARC admite VOTable TABLEDATA, entidades y celdas nulas
+  ---
+  duration_ms: 11.169261
+  type: 'test'
+  ...
+# (node:11322) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11322) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp85_work/tests/spec/auth-session.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp85_work/package.json.
+# Subtest: missing session is anonymous without network
+ok 11 - missing session is anonymous without network
+  ---
+  duration_ms: 1.230291
+  type: 'test'
+  ...
+# Subtest: login and register use backend and persist only session metadata
+ok 12 - login and register use backend and persist only session metadata
+  ---
+  duration_ms: 34.915631
+  type: 'test'
+  ...
+# Subtest: stored token requires server validation and concurrent requests are shared
+ok 13 - stored token requires server validation and concurrent requests are shared
+  ---
+  duration_ms: 0.600894
+  type: 'test'
+  ...
+# Subtest: expired token is removed
+ok 14 - expired token is removed
+  ---
+  duration_ms: 0.881893
+  type: 'test'
+  ...
+# Subtest: network failure preserves the token but does not authenticate
+ok 15 - network failure preserves the token but does not authenticate
+  ---
+  duration_ms: 0.269411
+  type: 'test'
+  ...
+# Subtest: logout clears state and an old validation cannot restore it
+ok 16 - logout clears state and an old validation cannot restore it
+  ---
+  duration_ms: 0.684449
+  type: 'test'
+  ...
+# (node:11323) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11323) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp85_work/tests/spec/faro-menu.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp85_work/package.json.
+# Subtest: Faro entrance declares only the three navigation actions
+ok 17 - Faro entrance declares only the three navigation actions
+  ---
+  duration_ms: 0.945857
+  type: 'test'
+  ...
+# Subtest: controls toggle by click or Escape only in the intro
+ok 18 - controls toggle by click or Escape only in the intro
+  ---
+  duration_ms: 0.500245
+  type: 'test'
+  ...
+# Subtest: serialized iframe bridge mounts the same component
+ok 19 - serialized iframe bridge mounts the same component
+  ---
+  duration_ms: 1.846758
+  type: 'test'
+  ...
+# (node:11354) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11354) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp85_work/tests/spec/login.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp85_work/package.json.
+# (node:11354) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: cuenta original inicia por nombre y correo sin distinguir mayusculas
+ok 20 - cuenta original inicia por nombre y correo sin distinguir mayusculas
+  ---
+  duration_ms: 205.415111
+  type: 'test'
+  ...
+# Subtest: usuario nuevo entra por correo y nombre y tiene su propia partida
+ok 21 - usuario nuevo entra por correo y nombre y tiene su propia partida
+  ---
+  duration_ms: 147.190043
+  type: 'test'
+  ...
+# Subtest: reinicio de historia terminada mantiene cuenta, revision y aislamiento
+ok 22 - reinicio de historia terminada mantiene cuenta, revision y aislamiento
+  ---
+  duration_ms: 75.938271
+  type: 'test'
+  ...
+# (node:11355) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:11355) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/nsp85_work/tests/spec/navigation.spec.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/nsp85_work/package.json.
+# Subtest: rutas públicas y privadas, alias, consulta y artículo
+ok 23 - rutas públicas y privadas, alias, consulta y artículo
+  ---
+  duration_ms: 1.353775
+  type: 'test'
+  ...
+# Subtest: misiones sin salto de progreso y URL sincronizada con la misión activa
+ok 24 - misiones sin salto de progreso y URL sincronizada con la misión activa
+  ---
+  duration_ms: 0.431172
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 786.068521
+
+--- INTEGRACION ---
+PASS Server serves /login
+PASS Server serves /registro
+PASS Server serves /inicio
+PASS Server serves /wikipedia
+PASS Server serves /wikipedia/articulo/618
+PASS Server serves /wikipedia/imagen-del-dia
+PASS Server serves /wikipedia/asteroides
+PASS Server serves /wikipedia/agujeros-negros
+PASS Server serves /juego
+PASS Server serves /juego/faro
+PASS Server serves /juego/nodo
+PASS Server serves /juego/infiltracion
+PASS Server serves /favicon.svg
+PASS Private database is not served
+PASS Protected article API rejects anonymous
+PASS Anonymous direct private route returns to login
+PASS Login via email navigates to portal
+PASS Real token stored in browser
+PASS Portal no horizontal or vertical overflow
+PASS Explicit login remains accessible while signed in
+PASS Automatic OS light theme
+PASS Dark theme selection
+PASS Unrelated search empty
+PASS Search results are compact internal links
+PASS Search URL stores term
+PASS Article uses own route and persisted dark theme
+PASS Left-aligned article image below first paragraph
+PASS Article survives full reload
+PASS APOD photo precedes explanation
+PASS APOD initially clamped
+PASS APOD expand
+PASS APOD collapse
+PASS HEASARC view loads
+PASS Asteroids view loads
+PASS Mobile has no horizontal overflow
+PASS Session survives actual server restart without login
+PASS Cannot skip locked mission with direct URL
+PASS Game returns to portal and unloads
+PASS Prepare valid saved Faro checkpoint
+PASS Direct Faro route restores correct saved mission
+PASS Faro returns to portal
+PASS Faro progress retained
+PASS Logout revokes persisted token
+PASS Browser exception-free
+CHECKS 44 ERRORS []

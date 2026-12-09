@@ -1,0 +1,24 @@
+/* Header emblem and lightweight, non-interactive launch overlay. */
+.nsp-brand-lockup{display:inline-flex;align-items:center;gap:10px;min-width:0;max-width:100%;text-align:left;line-height:1.25}
+.nsp-brand-wordmark{min-width:0;white-space:normal;overflow-wrap:normal;letter-spacing:.11em;font-weight:750;font-size:clamp(10px,1.1vw,14px)}
+button.nsp-launch-button{box-sizing:border-box;appearance:none;display:inline-grid;place-items:center;flex:0 0 39px;width:39px;height:39px;min-width:0;min-height:0;padding:5px;margin:0;border:1px solid #7baacf80;border-radius:11px;background:radial-gradient(ellipse at center,#28547c,#10243c 78%);color:#eaf4ff;cursor:pointer;box-shadow:0 0 15px #3998dd20;transition:transform .2s,border-color .2s,box-shadow .2s}
+button.nsp-launch-button svg{display:block;width:100%;height:100%;overflow:visible}
+button.nsp-launch-button:hover{border-color:#94d1f2;box-shadow:0 0 18px #3998dd65;transform:translateY(-1px)}
+button.nsp-launch-button:focus-visible{outline:2px solid #7ec8ff;outline-offset:3px}
+button.nsp-launch-button[aria-disabled=true]{cursor:default}
+.nsp-launch-button[aria-disabled=true] svg{opacity:.23;transition:opacity .18s}
+.nsp-auth .brand.nsp-brand-lockup{white-space:normal;flex-wrap:nowrap}
+.nsp-auth .brand .nsp-brand-wordmark{flex:1 1 auto}
+.nsp-auth .brand .nsp-tesseract-link{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;margin-left:auto;border:1px solid #729fc63b;border-radius:8px;color:#a8c5e0;background:#102033;text-decoration:none}
+.nsp-tesseract-link svg{width:20px;height:20px}
+.encyclopedia[data-theme=light] button.nsp-launch-button{border-color:#8ca6c5;background:radial-gradient(ellipse at center,#38638e,#15304d 78%)}
+.nsp-launch-layer{position:fixed;inset:0;z-index:2147483000;overflow:hidden;pointer-events:none;contain:strict}
+.nsp-launch-flight{position:absolute;left:var(--launch-x);top:var(--launch-y);width:62px;height:62px;margin:-31px 0 0 -31px;transform-origin:center;animation:nsp-launch-flight 1.65s cubic-bezier(.35,.03,.28,1) both;will-change:transform,opacity}
+.nsp-launch-flight svg{position:relative;z-index:2;width:100%;height:100%;filter:drop-shadow(0 0 9px #91cbf6a0)}
+.nsp-launch-trail{position:absolute;z-index:1;width:95px;height:15px;top:46px;right:43px;transform-origin:100% 50%;transform:rotate(-45deg);border-radius:50%;background:linear-gradient(90deg,transparent,#347fdc40 25%,#80cfffaa 65%,#ffe0a2 96%);filter:blur(3px);animation:nsp-launch-trail 1.65s ease-out both}
+.nsp-launch-glow{position:absolute;left:var(--launch-x);top:var(--launch-y);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;box-shadow:0 0 24px 9px #8fd7ff88;animation:nsp-launch-glow .7s ease-out both}
+@keyframes nsp-launch-flight{0%{transform:translate3d(0,0,0) scale(.62);opacity:1}17%{transform:translate3d(12px,10px,0) scale(.82);opacity:1}35%{transform:translate3d(var(--launch-mid-x),var(--launch-mid-y),0) scale(1.06);opacity:1}90%{opacity:1}100%{transform:translate3d(var(--launch-dx),var(--launch-dy),0) scale(.62);opacity:0}}
+@keyframes nsp-launch-trail{0%,15%{opacity:0;transform:rotate(-45deg) scaleX(.12)}35%{opacity:1;transform:rotate(-45deg) scaleX(.7)}100%{opacity:0;transform:rotate(-45deg) scaleX(1.65)}}
+@keyframes nsp-launch-glow{0%{opacity:0;transform:scale(.8)}30%{opacity:1}100%{opacity:0;transform:scale(2.8)}}
+@media(max-width:420px){.nsp-brand-lockup{gap:7px}.nsp-brand-wordmark{letter-spacing:.06em}.nsp-auth .brand .nsp-tesseract-link{width:24px;height:24px;flex-basis:24px}}
+@media(prefers-reduced-motion:reduce){button.nsp-launch-button,button.nsp-launch-button svg{transition:none}button.nsp-launch-button:hover{transform:none}.nsp-launch-flight,.nsp-launch-trail{display:none;animation:none}.nsp-launch-glow{animation:nsp-launch-still .35s ease-out both}@keyframes nsp-launch-still{0%,100%{opacity:0}35%{opacity:.7}}}

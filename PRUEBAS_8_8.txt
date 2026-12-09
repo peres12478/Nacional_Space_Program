@@ -1,0 +1,81 @@
+NSP 8.8 - Pruebas de la actualizacion
+
+Pruebas unitarias (npm test):
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1328.959043
+
+Pruebas de navegador Chromium con servidor Node/SQLite temporal:
+PASS Server serves /login
+PASS Server serves /registro
+PASS Server serves /inicio
+PASS Server serves /wikipedia
+PASS Server serves /wikipedia/articulo/618
+PASS Server serves /wikipedia/imagen-del-dia
+PASS Server serves /wikipedia/asteroides
+PASS Server serves /wikipedia/agujeros-negros
+PASS Server serves /juego
+PASS Server serves /juego/faro
+PASS Server serves /juego/nodo
+PASS Server serves /juego/infiltracion
+PASS Server serves /favicon.svg
+PASS Private database is not served
+PASS Protected article API rejects anonymous
+INITIAL_AUDIO {'activation': True, 'count': 1}
+PASS Native signal in login
+SIGNAL {"state": "running", "gain": 0.13580472767353058, "rms": 0.03401891073176942, "peak": 0.09342662990093231, "count": 1}
+PASS Login branding is National Space Program
+PASS Original tesseract link retained
+PASS Login emblem
+PASS Login overlay does not intercept input
+PASS Login repeated clicks do not duplicate launch
+PASS Login launch ends on same route
+PASS Login shares one audio graph
+PASS Login via email navigates to portal
+PASS Real token stored in browser
+PASS Same context remains audible in portal
+SIGNAL {"state": "running", "gain": 0.2399802803993225, "rms": 0.07400167845440171, "peak": 0.18639105558395386, "count": 1}
+PASS Portal emblem
+PASS Portal overlay does not intercept input
+PASS Portal repeated clicks do not duplicate launch
+PASS Portal launch ends on same route
+PASS Portal shares one audio graph
+PASS Portal branding
+PASS Same context remains audible in encyclopedia
+SIGNAL {"state": "running", "gain": 0.2399802803993225, "rms": 0.0736728288241402, "peak": 0.19489042460918427, "count": 1}
+PASS Encyclopedia emblem
+PASS Encyclopedia overlay does not intercept input
+PASS Encyclopedia repeated clicks do not duplicate launch
+PASS Encyclopedia launch ends on same route
+PASS Encyclopedia shares one audio graph
+PASS Navigation cancels launch overlay
+PASS Search route retains ambience
+SIGNAL {"state": "running", "gain": 0.2399802803993225, "rms": 0.0648765841086466, "peak": 0.14717473089694977, "count": 1}
+PASS Reduced motion emblem
+PASS Reduced motion overlay does not intercept input
+PASS Reduced motion repeated clicks do not duplicate launch
+PASS Reduced motion launch ends on same route
+PASS Reduced motion shares one audio graph
+PASS Article route retains ambience
+SIGNAL {"state": "running", "gain": 0.2399802803993225, "rms": 0.06013578710658676, "peak": 0.1469431221485138, "count": 1}
+PASS APOD route retains ambience
+SIGNAL {"state": "running", "gain": 0.2399802803993225, "rms": 0.06032278364644491, "peak": 0.14317552745342255, "count": 1}
+PASS Return to portal keeps ambience
+SIGNAL {"state": "running", "gain": 0.2399802803993225, "rms": 0.05933076317088924, "peak": 0.13224416971206665, "count": 1}
+PASS No rocket overlay or launcher in game
+PASS Menu audio suspended in game
+PASS Same context resumes on returning from game
+SIGNAL {"state": "running", "gain": 0.1266702264547348, "rms": 0.027467906054954975, "peak": 0.07679875940084457, "count": 1}
+PASS Logout returns to audible login
+SIGNAL {"state": "running", "gain": 0.1477307379245758, "rms": 0.03189482073905701, "peak": 0.08822889626026154, "count": 1}
+PASS No browser exceptions
+CHECKS 53 ERRORS []
+
+Limitaciones: las respuestas de las APIs astronomicas son simuladas en la prueba de navegador; no se ha compilado Angular en este entorno ni se ha repetido una partida completa.
