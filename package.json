@@ -14,7 +14,9 @@
     "test:angular": "ng test --watch=false --browsers=ChromeHeadless",
     "test:browser": "python tests/test_routes_86.py",
     "test:audio": "python tests/test_menu_audio.py",
-    "test:game-audio": "python tests/test_game_audio.py"
+    "test:game-audio": "python tests/test_game_audio.py",
+    "build:netlify": "node scripts/netlify-redirects.cjs --check && npm run build && node scripts/netlify-redirects.cjs",
+    "start:backend": "node server.cjs --lan"
   },
   "dependencies": {
     "@angular/core": "~19.2.0",
